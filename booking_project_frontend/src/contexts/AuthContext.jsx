@@ -125,7 +125,7 @@ export function AuthProvider({ children }) {
   const value = {
     user,
     tokens: { access: accessToken, refresh: refreshToken },
-    login: loginMutation.mutate,
+    login: loginMutation.mutateAsync,
     logout: logoutMutation.mutate,
     refresh: onTokenRefresh,
     isLoggingIn: loginMutation.isPending,
