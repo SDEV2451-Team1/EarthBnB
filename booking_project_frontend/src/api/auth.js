@@ -54,9 +54,7 @@ export async function refreshToken({ refresh }) {
 // Return the raw response (contains id, username, email, role on success).
 
 export async function fetchMe() {
-  const response = await apiClient("/auth/me/", {
-    method: "GET",
-  });
+  const response = await apiClient("/auth/me/");
 
   return response;
 }
