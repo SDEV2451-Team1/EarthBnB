@@ -38,20 +38,18 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-
+    "corsheaders",
     "rest_framework",
     "rest_framework_simplejwt",
     # custom apps
+    "core",
+    "booking_app",
 
-
-    "corsheaders",
+    
 ]
 
 CORS_ALLOW_ALL_ORIGINS = True
-    "core",
-    "booking_app",
-]
-
+    
 AUTH_USER_MODEL = "core.UserProfile"
 
 REST_FRAMEWORK = {
