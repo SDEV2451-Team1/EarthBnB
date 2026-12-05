@@ -9,6 +9,8 @@ from core.models import UserProfile
 from decimal import Decimal
 from django.utils.dateparse import parse_datetime
 
+from datetime import date
+
 
 class Command(BaseCommand):
     help = "Load bookings from a CSV file into the database"
@@ -65,8 +67,8 @@ class Command(BaseCommand):
                     _, created = Booking.objects.get_or_create(
                         property=prop,
                         guest=guest,
-                        check_in_date=row["check_in_date"].strip(),
-                        check_out_date=row["check_out_date"].strip(),
+                        check_in_date= date.fromisoformat(row["check_in_date"]),
+                        check_out_date= date.fromisoformat(row["check_out_date"]),
                         # with all other fields as defaults. Handle nullable timestamp fields (empty string → None).
                         defaults={
                             "num_guests": int(row["num_guests"]),
