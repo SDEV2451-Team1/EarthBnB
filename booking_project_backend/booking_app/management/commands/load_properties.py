@@ -56,7 +56,7 @@ class Command(BaseCommand):
             with transaction.atomic():
                 for row in reader:
                 #For each row, use Property.objects.get_or_create(title, city) with all other fields as defaults.
-                    property, created = Property.objects.get_or_create(title = row["title"], city = row["city"],
+                    property, created = Property.objects.get_or_create(title = row["title"].strip(), city = row["city"].strip(),
                                                                    defaults = {
                                                                        "host": host,
                                                                        "description": row["description"],
