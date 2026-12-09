@@ -1,5 +1,4 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import PropertySearchFiltersProvider from "./context/PropertySearchFiltersContext";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { NotificationProvider } from "./contexts/NotificationContext";
 import { AuthProvider } from "./contexts/AuthContext";
@@ -15,7 +14,6 @@ function App() {
           <AuthProvider>
             <PropertySearchFiltersProvider>
               <Routes>
-                {/* Define your routes here */}
                 <Route path="/" element={<div>Home</div>} />
               </Routes>
             </PropertySearchFiltersProvider>
