@@ -8,3 +8,33 @@
 //      - "Page {currentPage}": non-interactive display button (pointer-events-none)
 //      - "Next »": onClick calls setPage(currentPage + 1)
 //      Style the active/hover state with green colours to match the rest of the UI.
+
+import { usePropertySearchFilters } from '../../hooks/usePropertySearchFilters'
+
+export default function SearchResultsPagination() {
+    const { page, setPage } = usePropertySearchFilters()
+    const currentPage = page
+
+    return (
+        <div className="flex justify-center mt-6">
+            <div className="join">
+                <button
+                    className="join-item btn hover:bg-green-600 hover:text-white"
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage(currentPage - 1)}
+                >
+                    « Previous
+                </button>
+                <button className="join-item btn bg-green-600 text-white pointer-events-none" tabIndex={-1}>
+                    Page {currentPage}
+                </button>
+                <button
+                    className="join-item btn hover:bg-green-600 hover:text-white"
+                    onClick={() => setPage(currentPage + 1)}
+                >
+                    Next »
+                </button>
+            </div>
+        </div>
+    )
+}
