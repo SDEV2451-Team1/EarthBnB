@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom'
-import useAuth from '../../hooks/useAuth'
+import { Link } from "react-router";
+import useAuth from "../../hooks/useAuth";
 
 function Navbar() {
-  const { user, logout } = useAuth()
+  const { user, logout } = useAuth();
 
   return (
     <div className="navbar bg-base-100 shadow-sm">
@@ -12,18 +12,41 @@ function Navbar() {
         </Link>
       </div>
       <div className="flex-none">
-        {/* TODO: If user is authenticated, show a dropdown with:
-              - The user's username initial as an avatar button
-              - The username as a menu title
-              - A "My Host Profile" link (to /hosts/:id) visible only when user.role === 'host'
-              - A "Sign out" button that calls logout()
-            If user is not authenticated, show a "Sign In" link button to /login. */}
-        <Link to="/login" className="btn btn-success btn-sm text-white">
-          Sign In
-        </Link>
+        {/* DaisyUI dropdown */}
+        {user ? (
+          <div className="dropdown dropdown-end">
+            <div
+              tabIndex={0}
+              role="button"
+              className="btn m-1 bg-green-600 text-white text-lg btn-circle"
+            >
+              {user.username && user.username.charAt(0).toUpperCase()}
+            </div>
+            <ul
+              tabIndex={-1}
+              className="dropdown-content menu z-1 w-52 p-2 shadow-sm bg-base-100 rounded-box"
+            >
+              <li className="menu-title">{user.username}</li>
+              {user.role === "host" && (
+                <li className="text-green-600">
+                  <Link to={`/hosts/${user.id}`}>My Host Profile</Link>
+                </li>
+              )}
+              <li className="text-red-600">
+                <button type="button" onClick={() => logout()}>
+                  Sign Out
+                </button>
+              </li>
+            </ul>
+          </div>
+        ) : (
+          <Link to="/login" className="btn btn-success btn-sm text-white">
+            Sign In
+          </Link>
+        )}
       </div>
     </div>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
