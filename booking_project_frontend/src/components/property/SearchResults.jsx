@@ -17,3 +17,69 @@
 //      - Otherwise: a responsive 3-column grid of <PropertyCard> components,
 //        spreading each property object as props (key={property.id})
 //      - <SearchResultsPagination /> below the grid
+
+import { useProperties } from '../../hooks/useProperties'
+import PropertyCard from './PropertyCard'
+import SearchResultsPagination from './SearchResultsPagination'
+
+export default function SearchResults() {
+    const { properties, count, isLoading, error, hasNext } = useProperties()
+
+    if (isLoading) {
+        return (
+            <section>
+                <div className="alert bg-green-100 text-green-800 mb-4">
+                    <span className="loading loading-spinner"></span>
+                    <span>Searching for properties…</span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {Array.from({ length: 6 }, (_, index) => (
+                        <div key={index} className="card shadow">
+                            <div className="skeleton h-48 w-full"></div>
+                            <div className="card-body">
+                                <div className="skeleton h-4 w-full"></div>
+                                <div className="skeleton h-4 w-3/4"></div>
+                                <div className="skeleton h-4 w-1/2"></div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        )
+    }
+
+    if (error) {
+        return (
+            <section>
+                <div className="alert alert-error">
+                    Failed to load properties. Please try again.
+                </div>
+            </section>
+        )
+    }
+
+    return (
+        <section>
+            <div className="alert bg-green-100 text-green-800 mb-4">
+                {count} {count === 1 ? 'property' : 'properties'} found
+            </div>
+
+            {properties.length === 0 ? (
+                <div className="text-center py-12">
+                    <div className="text-5xl mb-4">🏠</div>
+                    <h2 className="text-xl font-semibold">No properties found</h2>
+                    <p className="text-gray-500">Try adjusting your search or filters.</p>
+                </div>
+            ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {properties.map(property => (
+                        <PropertyCard key={property.id} {...property} />
+                    ))}
+                </div>
+            )}
+
+            <SearchResultsPagination hasNext={hasNext} />
+        </section>
+    )
+}
