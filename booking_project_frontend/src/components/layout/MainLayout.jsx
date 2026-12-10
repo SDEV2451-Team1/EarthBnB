@@ -16,10 +16,10 @@ export default function MainLayout({ children, sidebar = null, title = "" }) {
             }
             title={title}
           >
-            <main className="flex justify-center mt-6">{children}</main>
+            <main className="flex flex-1 flex-col mx-auto mt-6 gap-6">{children}</main>
           </DrawerLayout>
         ) : (
-          <main className="flex justify-center mt-6">{children}</main>
+          <main className="flex flex-1 flex-col mx-auto mt-6 gap-6">{children}</main>
         )}
       </div>
     </div>
