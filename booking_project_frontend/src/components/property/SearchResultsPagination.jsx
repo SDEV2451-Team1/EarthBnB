@@ -11,7 +11,7 @@
 
 import { usePropertySearchFilters } from '../../hooks/usePropertySearchFilters'
 
-export default function SearchResultsPagination() {
+export default function SearchResultsPagination({ hasNext }) {
     const { page, setPage } = usePropertySearchFilters()
     const currentPage = page
 
@@ -30,6 +30,7 @@ export default function SearchResultsPagination() {
                 </button>
                 <button
                     className="join-item btn hover:bg-green-600 hover:text-white"
+                    disabled={!hasNext}
                     onClick={() => setPage(currentPage + 1)}
                 >
                     Next »
