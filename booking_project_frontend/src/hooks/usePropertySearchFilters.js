@@ -8,3 +8,5 @@ export function usePropertySearchFilters() {
     }
     return context
 }
+
+export default usePropertySearchFilters;

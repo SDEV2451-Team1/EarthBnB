@@ -49,7 +49,7 @@ export function PropertySearchFiltersProvider({ children }) {
     }
 
     const value = {
-        ...filters,
+        filters,
         updateFilters,
         setPage,
     }
