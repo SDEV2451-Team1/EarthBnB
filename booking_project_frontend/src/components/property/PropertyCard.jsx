@@ -43,7 +43,7 @@ export default function PropertyCard({
                         className="w-full h-full object-cover"
                     />
                 ) : (
-                    <div className="w-full h-full bg-base-200 flex items-center justify-center">
+                    <div className="w-full h-full bg-gray-100 flex items-center justify-center text-gray-400 text-sm">
                         No photo available
                     </div>
                 )}
@@ -52,17 +52,18 @@ export default function PropertyCard({
             <div className="card-body">
                 <div className="flex justify-between items-center gap-2">
                     <h2 className="card-title text-base">{title}</h2>
-                    <span className="text-green-600 shrink-0">
+                    <span className="text-green-600 font-medium shrink-0">
                         ★ {Number(average_rating).toFixed(1)}
                     </span>
                 </div>
 
-                <p className="text-gray-500">{city}, {country}</p>
+                <p className="text-gray-500 text-sm">{city}, {country}</p>
 
-                <div className="flex flex-wrap gap-2">
-                    <span className="badge badge-sm">{property_type}</span>
-                    <span className="badge badge-sm">{bedrooms} beds</span>
-                    <span className="badge badge-sm">{bathrooms} baths</span>
+                <div className="flex flex-wrap gap-2 text-xs text-gray-500 mt-1">
+                    <span className="badge badge-outline badge-sm capitalize text-gray-600 text-sm p-2">{property_type}</span>
+                    <span>{bedrooms} bed{Number(bedrooms) !== 1 ? 's' : ''}</span>
+                    <span>·</span>
+                    <span>{bathrooms} bath{Number(bathrooms) !== 1 ? 's' : ''}</span>
                 </div>
 
                 <div className="card-actions justify-between items-center mt-2">
@@ -70,7 +71,7 @@ export default function PropertyCard({
                         <span className="text-lg font-bold text-green-600">
                             ${price_per_night}
                         </span>
-                        <span className="text-sm"> / night</span>
+                        <span className="text-sm text-gray-400"> / night</span>
                     </div>
 
                     <Link
