@@ -1,8 +1,9 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import useAuth from "../../hooks/useAuth";
 
 function Navbar() {
   const { user, logout } = useAuth();
+  const location = useLocation();
 
   return (
     <div className="navbar bg-base-100 shadow-sm">
@@ -40,7 +41,11 @@ function Navbar() {
             </ul>
           </div>
         ) : (
-          <Link to="/login" className="btn btn-success btn-sm text-white">
+          <Link
+            to="/login"
+            state={{ from: location }}
+            className="btn btn-success btn-sm text-white"
+          >
             Sign In
           </Link>
         )}
