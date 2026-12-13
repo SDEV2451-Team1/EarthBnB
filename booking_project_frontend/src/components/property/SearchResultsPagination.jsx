@@ -9,7 +9,7 @@
 //      - "Next »": onClick calls setPage(currentPage + 1)
 //      Style the active/hover state with green colours to match the rest of the UI.
 
-import { usePropertySearchFilters } from '../../hooks/usePropertySearchFilters'
+import usePropertySearchFilters from '../../hooks/usePropertySearchFilters'
 
 export default function SearchResultsPagination({ hasNext }) {
     const { filters, setPage } = usePropertySearchFilters()
