@@ -12,8 +12,8 @@
 import { usePropertySearchFilters } from '../../hooks/usePropertySearchFilters'
 
 export default function SearchResultsPagination({ hasNext }) {
-    const { page, setPage } = usePropertySearchFilters()
-    const currentPage = page
+    const { filters, setPage } = usePropertySearchFilters()
+    const currentPage = filters.page
 
     return (
         <div className="flex justify-center mt-6">
