@@ -1,4 +1,4 @@
-import DrawerLayout from "../components/layout/DrawerLayout";
+import MainLayout from "../components/layout/MainLayout";
 // import SearchPropertiesForm from "../components/forms/SearchPropertiesForm";
 import PropertyPriceFilter from "../components/forms/filters/PropertyPriceFilter";
 import PropertyTypeFilter from "../components/forms/filters/PropertyTypeFilter";
