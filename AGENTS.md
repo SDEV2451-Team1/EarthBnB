@@ -2,7 +2,7 @@
 
 ## Overview
 
-EarthBnB is a full-stack Airbnb-style property rental platform built as a team project (SDEV 2401 / 2451).
+EarthBnB is a full-stack Airbnb-style property rental platform built as a team project (SDEV 2451).
 
 - **Backend (`booking_project_backend/`):** Django 6.0.5, Django REST Framework, Simple JWT, `django-cors-headers`, `django-filter`, SQLite (`db.sqlite3`).
 - **Frontend (`booking_project_frontend/`):** React 19, Vite 7, Tailwind CSS v4, DaisyUI, React Router, TanStack Query.
