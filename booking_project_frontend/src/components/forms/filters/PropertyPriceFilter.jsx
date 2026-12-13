@@ -1,7 +1,8 @@
-import { usePropertySearchFilters } from '../../../hooks/usePropertySearchFilters'
+import usePropertySearchFilters from '../../../hooks/usePropertySearchFilters'
 
 export default function PropertyPriceFilter() {
-    const { min_price, max_price, updateFilters } = usePropertySearchFilters()
+    const { filters, updateFilters } = usePropertySearchFilters()
+    const { min_price, max_price } = filters
 
     return (
         <div>
