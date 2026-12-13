@@ -3,21 +3,10 @@ import { fetchProperties, createProperty } from '../api/properties'
 import { usePropertySearchFilters } from './usePropertySearchFilters'
 
 export function useProperties() {
-    const { search, min_price, max_price, property_type, check_in_date, check_out_date, guests, page } = usePropertySearchFilters()
+    const { filters } = usePropertySearchFilters()
     const queryClient = useQueryClient()
 
-    const filters = {
-        search,
-        min_price,
-        max_price,
-        property_type,
-        check_in_date,
-        check_out_date,
-        guests,
-        page,
-    }
-
-    const { data, isLoading, error } = useQuery({
+    const { data, isLoading, isError } = useQuery({
         queryKey: ['properties', filters],
         queryFn: () => fetchProperties(filters),
     })
@@ -35,7 +24,7 @@ export function useProperties() {
         hasNext: !!data?.next,
         hasPrevious: !!data?.previous,
         isLoading,
-        error,
+        isError,
         submitCreateProperty: createPropertyMutation.mutateAsync,
         isCreating: createPropertyMutation.isPending,
         createError: createPropertyMutation.error,
