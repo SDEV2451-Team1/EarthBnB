@@ -23,7 +23,7 @@ import PropertyCard from './PropertyCard'
 import SearchResultsPagination from './SearchResultsPagination'
 
 export default function SearchResults() {
-    const { properties, count, isLoading, error, hasNext } = useProperties()
+    const { properties, count, isLoading, isError, hasNext } = useProperties()
 
     if (isLoading) {
         return (
@@ -49,7 +49,7 @@ export default function SearchResults() {
         )
     }
 
-    if (error) {
+    if (isError) {
         return (
             <section>
                 <div className="alert alert-error">
