@@ -1,7 +1,8 @@
-import { usePropertySearchFilters } from '../../../hooks/usePropertySearchFilters'
+import usePropertySearchFilters from '../../../hooks/usePropertySearchFilters'
 
 export default function PropertyTypeFilter() {
-    const { property_type, updateFilters } = usePropertySearchFilters()
+    const { filters, updateFilters } = usePropertySearchFilters()
+    const { property_type } = filters
 
     return (
         <div>

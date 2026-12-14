@@ -4,6 +4,7 @@ import { NotificationProvider } from "./contexts/NotificationContext";
 import { AuthProvider } from "./contexts/AuthContext";
 import { PropertySearchFiltersProvider } from "./contexts/PropertySearchFiltersContext";
 import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
 
 const queryClient = new QueryClient();
 
@@ -15,7 +16,8 @@ function App() {
           <AuthProvider>
             <PropertySearchFiltersProvider>
               <Routes>
-                <Route path="/" element={<HomePage />} />{" "}
+                <Route path="/" element={<div>Home</div>} />
+                <Route path="/login" element={<LoginPage />} />
               </Routes>
             </PropertySearchFiltersProvider>
           </AuthProvider>
