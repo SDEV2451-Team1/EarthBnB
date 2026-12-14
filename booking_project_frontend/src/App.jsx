@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import { NotificationProvider } from "./contexts/NotificationContext";
 import { AuthProvider } from "./contexts/AuthContext";
 import { PropertySearchFiltersProvider } from "./contexts/PropertySearchFiltersContext";
+import LoginPage from "./pages/LoginPage";
 import HomePage from "./pages/HomePage";
 
 const queryClient = new QueryClient();
@@ -16,6 +17,7 @@ function App() {
             <PropertySearchFiltersProvider>
               <Routes>
                 <Route path="/" element={<HomePage />} />{" "}
+                <Route path="/login" element={<LoginPage />} />
               </Routes>
             </PropertySearchFiltersProvider>
           </AuthProvider>
