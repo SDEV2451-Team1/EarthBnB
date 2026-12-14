@@ -71,3 +71,9 @@ Notes
 - Create a personal Antigravity skill (`log-prompts` in `~/.gemini/config/skills/log-prompts/SKILL.md`) that only runs when I ask to log prompts, collects the coding, debugging, and documentation prompts from the current session, groups them under a new or existing `### <Feature Name>` heading, and asks before appending them to `prompts/prompts-byrnes.md`.
 
 -Help me build a concise AGENTS.md project context document for the repository root so any new AI session understands EarthBnB. Include an overview of the tech stack, a summary of the core requirements from README.md and booking_project_backend/README.md, the repository structure, Windows PowerShell commands, our Git branch and PR workflow, and my working preferences (explain code in plain language and ask before editing files)
+
+### Property Search Filter (Issue #23)
+
+- I'm now working on issue number 23. Search filter - title, description, city, country (case-insensitive) Please read filters.py, view.py, and models.py to get an understanding of the code.
+- Sounds good. Let's implement a search filter from the REST framework.
+

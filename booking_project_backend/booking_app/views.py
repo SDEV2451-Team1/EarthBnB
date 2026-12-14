@@ -1,5 +1,6 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets
+from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny, BasePermission, IsAuthenticated
 
 from booking_app.filters import PropertyFilter
@@ -23,8 +24,9 @@ class IsPropertyOwner(BasePermission):
 class PropertyViewSet(viewsets.ModelViewSet):
     """CRUD viewset for properties with per-action serializers and permissions."""
 
-    filter_backends = [DjangoFilterBackend]
+    filter_backends = [DjangoFilterBackend, SearchFilter]
     filterset_class = PropertyFilter
+    search_fields = ["title", "description", "city", "country"]
 
     def get_queryset(self):
         queryset = Property.objects.select_related("host").prefetch_related(
