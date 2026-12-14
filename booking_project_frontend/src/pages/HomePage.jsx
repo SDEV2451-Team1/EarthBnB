@@ -7,7 +7,6 @@ import PropertyTypeFilter from "../components/forms/filters/PropertyTypeFilter";
 export default function HomePage() {
   const sidebarContent = (
     <div className="flex flex-col gap-6 p-4">
-      <h2 className="text-lg font-bold">Filter Properties</h2>
       <PropertyPriceFilter />
       <PropertyTypeFilter />
     </div>
