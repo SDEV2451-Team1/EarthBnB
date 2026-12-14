@@ -18,6 +18,6 @@ export default function HomePage() {
         <SearchPropertiesForm />
         {/* <SearchResults /> */}
       </div>
-    </DrawerLayout>
+    </MainLayout>
   );
 }
