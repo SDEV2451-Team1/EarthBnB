@@ -16,7 +16,7 @@ function App() {
           <AuthProvider>
             <PropertySearchFiltersProvider>
               <Routes>
-                <Route path="/" element={<HomePage />} />{" "}
+                <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
               </Routes>
             </PropertySearchFiltersProvider>
