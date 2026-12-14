@@ -9,7 +9,7 @@ export default function HomePage() {
     <div className="flex flex-col gap-6 p-4">
       <PropertyPriceFilter />
       <PropertyTypeFilter />
-    </div>
+    </>
   );
 
   return (
