@@ -36,3 +36,20 @@ Verification
 Notes
 <Optional: any dependencies, follow-up work, or context for reviewers>
 ```
+
+### PropertyViewSet, CreateUpdatePropertySerializer & Property URLs (Issue #19)
+
+- I'm working on issue #19. [backend] PropertyViewSet with per-action serializer and permission selection as part of this issue, I will also have to create a CreateUpdatePropertySerializer.
+  1. First, read serializers.py, models.py, views.py, and permissions.py, so you understand the current code.
+  2. Before editing anything, explain your plan in plain language and list the exact files you plan to create or modify.
+  3. Keep changes strictly scoped to this issue.
+     - Do not implement other issues or extra features that weren't asked for.
+     - Do not add new packages, dependencies, or edit unrelated files like models, migrations, or settings without asking first.
+     - Reuse existing code/helpers where possible.
+  4. If anything this issue depends on is missing from my branch, stop and tell me before we're writing workarounds.
+  5. Finally, after I approve and you make the edits, tell me how to test and verify.
+- Looking through, it does seem like there is no issue for URLs. I will say that URLs are in scope and need to be updated appropriately. Please rework the plan, keeping to the same rules, with URLs added as in scope.
+- Small question. Why are we allowing bedrooms to be zero?
+- Can you re-explain the tests, assuming I'm using Postman?
+- Okay, create my commit message and PR.
+
