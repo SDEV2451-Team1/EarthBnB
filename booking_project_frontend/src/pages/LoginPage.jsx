@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation } from "react-router";
 import MainLayout from "../components/layout/MainLayout";
 import LoginForm from "../components/forms/LoginForm";
 import useAuth from "../hooks/useAuth";
@@ -7,10 +7,13 @@ export default function LoginPage() {
   const { login, isLoggingIn, loginError } = useAuth();
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from || "/";
 
   function handleSubmit(formData) {
     login(formData, {
-      onSuccess: () => navigate("/"),
+      onSuccess: () => navigate(from),
     }).catch(() => {}); // Catch prevents an unhandled rejection while loginError renders the message
   }
 
