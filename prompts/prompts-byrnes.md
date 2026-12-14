@@ -53,3 +53,16 @@ Notes
 - Can you re-explain the tests, assuming I'm using Postman?
 - Okay, create my commit message and PR.
 
+### Property Filtering via django-filter (Issue #20)
+
+- I'm working on an issue #20 - [backend] Filtering via django-filter - Filtering via django-filter: city, country, property_type, status, min_price, max_price, bedrooms, max_guests, amenities (AND logic), host (by id)
+  1. First read models.py, filters.py, views.py, settings.py, and requirements.txt to understand the code
+  2. Before editing anything explain your plan in plain language and list the exact files you plan to create or modify
+  3. Keep changes strictly scoped to this issue:
+     - Do not implement other issues or extra features that weren't asked for
+     - Do not add new packages/dependencies or edit unrelated files (like models, migrations, or settings) without asking first.
+     - Reuse existing code/helpers where possible
+  4. If anything this issue depends on is missing from my branch, stop and tell me before writing workarounds.
+  5. After I approve and you make the edits, tell me how to test and verify it. For CRUD tests I use Postman.
+- Okay, you are good to go to install the Django filter and update the requirements and settings.
+
