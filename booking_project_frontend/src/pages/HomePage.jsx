@@ -7,14 +7,13 @@ import SearchResults from "../components/property/SearchResults";
 export default function HomePage() {
   const sidebarContent = (
     <div className="flex flex-col gap-6 p-4">
-      <h2 className="text-lg font-bold">Filter Properties</h2>
       <PropertyPriceFilter />
       <PropertyTypeFilter />
     </div>
   );
 
   return (
-    <DrawerLayout sidebar={sidebarContent}>
+    <DrawerLayout sidebar={sidebarContent} title="Search Filters">
       <div className="flex flex-col gap-6 p-4 md:p-6">
         <SearchPropertiesForm />
         <SearchResults />
