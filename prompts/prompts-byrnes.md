@@ -66,3 +66,8 @@ Notes
   5. After I approve and you make the edits, tell me how to test and verify it. For CRUD tests I use Postman.
 - Okay, you are good to go to install the Django filter and update the requirements and settings.
 
+### AI Tooling & Prompt Logging Skill
+
+- Create a personal Antigravity skill (`log-prompts` in `~/.gemini/config/skills/log-prompts/SKILL.md`) that only runs when I ask to log prompts, collects the coding, debugging, and documentation prompts from the current session, groups them under a new or existing `### <Feature Name>` heading, and asks before appending them to `prompts/prompts-byrnes.md`.
+
+-Help me build a concise AGENTS.md project context document for the repository root so any new AI session understands EarthBnB. Include an overview of the tech stack, a summary of the core requirements from README.md and booking_project_backend/README.md, the repository structure, Windows PowerShell commands, our Git branch and PR workflow, and my working preferences (explain code in plain language and ask before editing files)

@@ -54,6 +54,12 @@ EarthBnB is a full-stack Airbnb-style property rental platform built as a team p
 
 ## Working Preferences
 
-- Explain what code does in plain language before or alongside suggesting changes, especially for new Django/DRF or React patterns.
-- Ask before editing files unless explicitly asked to apply the change.
-- When writing documentation, reflections, or standups for me, use plain language.
+- Before editing any files, explain your plan in plain language and list the exact files you plan to create or modify, then wait for approval unless explicitly asked to apply changes directly.
+- Keep changes strictly scoped to the current issue:
+  - Do not implement other issues or extra features that were not requested.
+  - Do not add new packages/dependencies or edit unrelated files without asking first.
+  - Reuse existing code, serializers, permissions, and helpers where possible.
+- If anything the current issue depends on is missing from my branch, stop and tell me before writing workarounds.
+- Explain what code does in plain language, especially for new Django/DRF or React patterns.
+- After edits are approved and applied, tell me how to test and verify the change (I use Postman for CRUD/API testing).
+- When writing documentation and pull requests use plain language.
