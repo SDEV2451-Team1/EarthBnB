@@ -21,13 +21,14 @@ function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
- <Route path="/hosts/:id"
-  element={
-    <ProtectedRoute requiredRole="host">
-      <HostDetailsPage />
-    </ProtectedRoute>
-  }
-/>
+                <Route
+                  path="/hosts/:id"
+                  element={
+                    <ProtectedRoute requiredRole="host">
+                      <HostDetailsPage />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route
                   path="/listings/add"
                   element={
