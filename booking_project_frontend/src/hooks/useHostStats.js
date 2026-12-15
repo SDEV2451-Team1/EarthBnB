@@ -9,7 +9,7 @@ export function useHostStats() {
 
   return {
     totalListings: data?.total_listings ?? 0,
-    recentBookings: data?.recent_bookings ?? [],
+    recentBookings: data?.bookings_last_30_days ?? 0,
     earnings: Number(data?.earnings_last_30_days ?? 0),
     isLoading,
     isError,
