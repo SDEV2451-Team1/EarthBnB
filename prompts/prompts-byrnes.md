@@ -71,3 +71,11 @@ Notes
 - Create a personal Antigravity skill (`log-prompts` in `~/.gemini/config/skills/log-prompts/SKILL.md`) that only runs when I ask to log prompts, collects the coding, debugging, and documentation prompts from the current session, groups them under a new or existing `### <Feature Name>` heading, and asks before appending them to `prompts/prompts-byrnes.md`.
 
 -Help me build a concise AGENTS.md project context document for the repository root so any new AI session understands EarthBnB. Include an overview of the tech stack, a summary of the core requirements from README.md and booking_project_backend/README.md, the repository structure, Windows PowerShell commands, our Git branch and PR workflow, and my working preferences (explain code in plain language and ask before editing files)
+
+### BookingSerializer Validation & Pricing (Issue #27)
+
+- I'm working on issue number 27. BookingSerializer validates dates, guest count vs. max_guests, no overlapping bookings; computes nightly_rate, num_nights, subtotal, total_price. Please read models.py, serializers.py and the README to get an understanding of the code.
+- [Quoted: "Back-to-back stays (one guest checks out the same day another checks in) are allowed."] There should be no overlap at all. There is not allowed to be. Back-to-back stays. please fix the plan and tell me what it is
+- [Quoted: "Pricing computation (create)..."] Is this not handled in models? Am I missing something here?
+- I need to check I understand what's being said here. Currently, the way it's set up, if a new post is made, the calculation will happen in the booking model. And if, for some reason, a booking is edited, it won't recalculate it. What problems could arise if I keep things as they are?
+

@@ -1,7 +1,7 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
-from booking_app.models import Amenity, Property
+from booking_app.models import Amenity, Booking, Property
 
 User = get_user_model()
 
@@ -124,3 +124,91 @@ class CreateUpdatePropertySerializer(serializers.ModelSerializer):
         if amenities is not None:
             property_obj.amenities.set(amenities)
         return property_obj
+
+
+class BookingSerializer(serializers.ModelSerializer):
+    """Serializer for creating and listing guest bookings with validation."""
+
+    class Meta:
+        model = Booking
+        fields = (
+            "id",
+            "property",
+            "guest",
+            "check_in_date",
+            "check_out_date",
+            "num_guests",
+            "status",
+            "nightly_rate",
+            "num_nights",
+            "subtotal",
+            "total_price",
+            "created_at",
+        )
+        read_only_fields = (
+            "id",
+            "guest",
+            "status",
+            "nightly_rate",
+            "num_nights",
+            "subtotal",
+            "total_price",
+            "created_at",
+        )
+
+    def validate_num_guests(self, value):
+        if value < 1:
+            raise serializers.ValidationError("Number of guests must be at least 1.")
+        return value
+
+    def validate(self, attrs):
+        property_obj = attrs.get(
+            "property", getattr(self.instance, "property", None)
+        )
+        check_in_date = attrs.get(
+            "check_in_date", getattr(self.instance, "check_in_date", None)
+        )
+        check_out_date = attrs.get(
+            "check_out_date", getattr(self.instance, "check_out_date", None)
+        )
+        num_guests = attrs.get(
+            "num_guests", getattr(self.instance, "num_guests", None)
+        )
+
+        if check_in_date and check_out_date and check_out_date <= check_in_date:
+            raise serializers.ValidationError(
+                {"check_out_date": "Check-out date must be after check-in date."}
+            )
+
+        if (
+            property_obj
+            and num_guests is not None
+            and num_guests > property_obj.max_guests
+        ):
+            raise serializers.ValidationError(
+                {
+                    "num_guests": (
+                        "Number of guests cannot exceed the property's "
+                        f"maximum of {property_obj.max_guests}."
+                    )
+                }
+            )
+
+        if property_obj and check_in_date and check_out_date:
+            overlapping_bookings = Booking.objects.filter(
+                property=property_obj,
+                status__in=["pending", "confirmed"],
+                check_in_date__lte=check_out_date,
+                check_out_date__gte=check_in_date,
+            )
+            if self.instance:
+                overlapping_bookings = overlapping_bookings.exclude(
+                    pk=self.instance.pk
+                )
+            if overlapping_bookings.exists():
+                raise serializers.ValidationError(
+                    "This property is already booked for the selected dates."
+                )
+
+        return attrs
+
