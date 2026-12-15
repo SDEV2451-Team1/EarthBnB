@@ -1,5 +1,6 @@
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets
+from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny, BasePermission, IsAuthenticated
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -26,8 +27,9 @@ class IsPropertyOwner(BasePermission):
 class PropertyViewSet(viewsets.ModelViewSet):
     """CRUD viewset for properties with per-action serializers and permissions."""
 
-    filter_backends = [DjangoFilterBackend]
+    filter_backends = [DjangoFilterBackend, SearchFilter]
     filterset_class = PropertyFilter
+    search_fields = ["title", "description", "city", "country"]
     pagination_class = PropertyPagination
 
     def get_queryset(self):
