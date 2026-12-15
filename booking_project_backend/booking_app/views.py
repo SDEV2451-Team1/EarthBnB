@@ -4,6 +4,7 @@ from rest_framework.permissions import AllowAny, BasePermission, IsAuthenticated
 
 from booking_app.filters import PropertyFilter
 from booking_app.models import Property
+from booking_app.pagination import PropertyPagination
 from booking_app.serializers import (
     CreateUpdatePropertySerializer,
     ReadOnlyPropertySerializer,
@@ -25,6 +26,7 @@ class PropertyViewSet(viewsets.ModelViewSet):
 
     filter_backends = [DjangoFilterBackend]
     filterset_class = PropertyFilter
+    pagination_class = PropertyPagination
 
     def get_queryset(self):
         queryset = Property.objects.select_related("host").prefetch_related(
