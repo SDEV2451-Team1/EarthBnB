@@ -18,7 +18,13 @@ function App() {
               <Routes>
                 <Route path="/" element={<div>Home</div>} />
                 <Route path="/login" element={<LoginPage />} />
-                <Route path="/hosts/:id" element={<HostDetailsPage />} />
+ <Route path="/hosts/:id"
+  element={
+    <ProtectedRoute requiredRole="host">
+      <HostDetailsPage />
+    </ProtectedRoute>
+  }
+/>
               </Routes>
             </PropertySearchFiltersProvider>
           </AuthProvider>
