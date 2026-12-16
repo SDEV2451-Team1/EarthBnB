@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-// import AddListingForm from "../components/forms/AddListingForm";  // Can be uncommented once addListingForm is implemented.
+import AddListingForm from "../components/forms/AddListingForm"; // Can be uncommented once addListingForm is implemented.
 import MainLayout from "../components/layout/MainLayout";
 import useAuth from "../hooks/useAuth";
 import useNotification from "../hooks/useNotification";
@@ -21,7 +21,7 @@ export default function AddListingPage() {
   return (
     <MainLayout>
       <div className="w-full max-w-4xl px-4 pb-10">
-        {/* <AddListingForm onSuccess={handleSuccess} onError={handleError} /> */}
+        <AddListingForm onSuccess={handleSuccess} onError={handleError} />
       </div>
     </MainLayout>
   );
