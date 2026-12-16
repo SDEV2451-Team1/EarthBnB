@@ -10,6 +10,7 @@ const defaultFilters = {
     property_type: '',
     check_in_date: '',
     check_out_date: '',
+    status: '',
     guests: 1,
     page: 1,
 }
