@@ -288,7 +288,7 @@ Me response body:
 | `max_guests`    | integer              | Minimum guest capacity (`>=`)                                                      |
 | `amenities`     | integer              | Amenity ID; repeat parameter for AND logic (property must have all listed amenities) |
 | `host`          | integer              | Host user ID                                                                       |
-| `check_in`      | date (`YYYY-MM-DD`)  | Availability start date (must be paired with `check_out`; excludes overlapping `pending`/`confirmed` bookings) |
+| `check_in`      | date (`YYYY-MM-DD`)  | Availability start date (must be paired with `check_out`; excludes overlapping `pending`/`confirmed` bookings — see [Booking Overlap Definition](#booking-overlap-definition)) |
 | `check_out`     | date (`YYYY-MM-DD`)  | Availability end date (must be after `check_in`)                                   |
 | `page`          | integer              | Page number (10 results per page)                                                  |
 
@@ -369,9 +369,20 @@ Booking response body:
 Validation rules on `POST /api/v1/bookings/`:
 - `check_out_date` must be after `check_in_date`.
 - `num_guests` must not exceed the property's `max_guests`.
-- Requested dates must not overlap with an existing `pending` or `confirmed` booking for the same property.
+- Requested dates must not overlap with an existing `pending` or `confirmed` booking for the same property (see [Booking Overlap Definition](#booking-overlap-definition)).
 
 Additional endpoint notes are also available in [booking_project_backend/README.md](booking_project_backend/README.md).
+
+### Booking Overlap Definition
+
+Both the property availability filter (`GET /api/v1/properties/?check_in=...&check_out=...`) and booking creation (`POST /api/v1/bookings/`) use the same date overlap rules:
+
+- **Valid date range:** `check_out` must be after `check_in` (same-day or reversed date ranges are rejected).
+- **Overlap formula:** A requested date range conflicts with an existing booking on the same property when:
+  - `requested_check_in <= existing_check_out` and `requested_check_out >= existing_check_in`
+- **Inclusive boundaries (no same-day turnover):** Because the comparison uses `<=` and `>=`, touching dates count as a conflict. For example, if a property is booked from `2027-07-10` to `2027-07-15`, a new request ending on `2027-07-10` or starting on `2027-07-15` is treated as overlapping and is not allowed. The next available check-in date is `2027-07-16`.
+- **Conflicting statuses:** Only `pending` and `confirmed` bookings count as conflicts.
+- **Non-conflicting statuses:** `cancelled` and `completed` bookings do not conflict and do not block availability or new bookings.
 
 ## Running the Test Suite
 

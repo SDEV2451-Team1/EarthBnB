@@ -124,3 +124,20 @@ Notes
 ### Property Search Filter Tests (Issue #30)
 
 - I'm working on issue number 30: search filter tests. the task is - Search filter tests - title, description, city, country (match, no-match, case-insensitive, multi-match) please plan for happy path and unhappy path tests.
+
+### Booking Overlap Documentation (Issue #181)
+
+- I'm now working on issue 181. Document booking overlap definition in DOCUMENTATION.md. The issue text states:
+  - Summary: Document the booking overlap definition used by the availability filter and booking serializer in `DOCUMENTATION.md`.
+  - Requirements:
+    - Add the overlap formula: `requested_check_in <= existing_check_out` and `requested_check_out >= existing_check_in`
+    - State that only `pending` and `confirmed` bookings count as conflicts.
+    - State that overlap boundaries are inclusive, so same-day turnover is not allowed.
+    - State that `check_out` must be after `check_in`.
+    - Clarify that `cancelled` and `completed` bookings do not conflict.
+  - Verification:
+    - Review the documentation for consistency with `booking_project_backend/booking_app/filters.py` and `booking_project_backend/booking_app/serializers.py`.
+    - Confirm the documented rules match the booking overlap tests.
+  - Help me update documentation with this.
+- This looks good. Just don't forget to add the short links like it says in point 2.
+
