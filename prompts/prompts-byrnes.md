@@ -101,3 +101,6 @@ Notes
 - I am now working on issue number 29. The task is test_property_viewset.py list (no filters), all filter types, retrieve, create, update, partial update, delete. I want to do both happy and unhappy paths.
 
 
+### Property Search Filter Tests (Issue #30)
+
+- I'm working on issue number 30: search filter tests. the task is - Search filter tests - title, description, city, country (match, no-match, case-insensitive, multi-match) please plan for happy path and unhappy path tests.
