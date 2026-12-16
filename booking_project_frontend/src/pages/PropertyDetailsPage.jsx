@@ -20,10 +20,10 @@ export default function PropertyDetailsPage() {
   if (isError || !property) {
     return (
       <MainLayout>
-        <div className="card mx-auto my-12 w-full max-w-xl border border-gray-200 bg-white text-gray-900 shadow">
+        <div className="card mx-auto my-12 w-full max-w-xl border border-gray-200 bg-white shadow">
           <div className="card-body items-center gap-3 text-center">
             <h2 className="card-title text-xl font-bold">Property Not Found</h2>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm">
               {error?.message || "We could not load this property."}
             </p>
             <Link to="/" className="btn btn-sm bg-green-600 text-white">
@@ -40,26 +40,34 @@ export default function PropertyDetailsPage() {
 
   return (
     <MainLayout>
-      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-8 px-5 pb-12 pt-3 text-gray-900 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,0.9fr)] lg:gap-7">
+      <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-8 px-5 pb-12 pt-3 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,0.9fr)] lg:gap-7">
         <div className="min-w-0">
           <header className="border-b border-gray-200 pb-6">
-            <h1 className="text-2xl font-bold leading-tight text-gray-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold leading-tight sm:text-3xl">
               {property.title}
             </h1>
-            <p className="mt-2 text-sm text-gray-600">
+            <p className="mt-2 text-sm">
               {property.city}, {property.country}
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-gray-700">
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
               {property.property_type && (
                 <span className="rounded-md border border-gray-400 px-2 py-0.5 capitalize">
                   {property.property_type}
                 </span>
               )}
-              <span>{property.bedrooms} bed{property.bedrooms == 1 ? "" : "s"}</span>
+              <span>
+                {property.bedrooms} bed{property.bedrooms == 1 ? "" : "s"}
+              </span>
               <span aria-hidden="true">·</span>
-              <span>{Number(property.bathrooms).toFixed(1)} bath{property.bathrooms == 1 ? "" : "s"}</span>
+              <span>
+                {Number(property.bathrooms).toFixed(1)} bath
+                {property.bathrooms == 1 ? "" : "s"}
+              </span>
               <span aria-hidden="true">·</span>
-              <span>Up to {property.max_guests} guest{property.max_guests == 1 ? "" : "s"}</span>
+              <span>
+                Up to {property.max_guests} guest
+                {property.max_guests == 1 ? "" : "s"}
+              </span>
               {property.average_rating != null && (
                 <>
                   <span aria-hidden="true">·</span>
@@ -87,9 +95,7 @@ export default function PropertyDetailsPage() {
             <h2 className="text-base font-bold text-green-600">
               About this listing
             </h2>
-            <p className="mt-2 text-sm leading-6 text-gray-700">
-              {property.description}
-            </p>
+            <p className="mt-2 text-sm leading-6">{property.description}</p>
           </section>
 
           {property.amenities?.length > 0 && (
@@ -99,7 +105,7 @@ export default function PropertyDetailsPage() {
                 {property.amenities.map((amenity) => (
                   <li
                     key={amenity.id || amenity.name}
-                    className="flex items-center gap-2 text-sm text-gray-700"
+                    className="flex items-center gap-2 text-sm"
                   >
                     <span
                       aria-hidden="true"

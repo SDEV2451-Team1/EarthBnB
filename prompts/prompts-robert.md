@@ -106,4 +106,8 @@ Create tests for all components and hooks
 
 - Create a new issue for adding the overlap definition to DOCUMENTATION.md
 
-###
+### Styling
+
+- Explain why the text on PropertyDetailsPage is dark on white but most other pages/components/forms have white text on white background
+
+- Help select a daisyui theme that matches the project
