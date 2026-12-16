@@ -86,6 +86,7 @@ Notes
 - Back-to-back same-day turnover should be excluded. If any date overlaps with a date that has already been booked, it should be excluded.
 - When you say property 30, 9, or 25, do you mean that specific ID?
 - I went to test at http://127.0.0.1:8000/api/v1/properties/?check_in=2026-05-15&check_out=2026-05-20 in Postman. Every single property is there.
+
 ### Property Search Filter (Issue #23)
 
 - I'm now working on issue number 23. Search filter - title, description, city, country (case-insensitive) Please read filters.py, view.py, and models.py to get an understanding of the code.
@@ -95,3 +96,7 @@ Notes
 
 - I'm working on an issue #21 - PropertyPagination 10 results per page please read views.py and pagination.py to get an understanding of the code.
 - Unless the README says otherwise (and I don't see that being the case), then we're sticking to a page size of 10. If you do check the README and it does say otherwise, let me know. Otherwise, feel free to go ahead.
+
+### Explain .env and .env.example.
+
+- Explain .env and .env.example to me, and how I would go about setting this up, along with any changes I need to make in settings.py.
