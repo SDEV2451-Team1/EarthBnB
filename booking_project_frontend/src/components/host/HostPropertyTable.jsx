@@ -19,43 +19,43 @@ export default function HostPropertyTable({ properties = [], isLoading, isError,
     }
 
     return (
-        <div className="overflow-x-auto lg:overflow-visible">
-            <table className="table">
-                <thead>
-                    <tr>
-                        <th>Property</th>
+        <div className="overflow-x-auto lg:overflow-visible rounded-t-xl border border-gray-200 bg-white shadow-sm">
+            <table className="table w-full">
+                <thead className="bg-[#569E45] text-white text-sm font-semibold border-b-0">
+                    <tr className="py-4 pl-6 rounded-tl-xl">
+                        <th className="rounded-tl-xl">Property Name</th>
                         <th>Location</th>
                         <th>Price / Night</th>
-                        <th>Max Guests</th>
-                        <th>Beds / Baths</th>
-                        <th>Status</th>
+                        <th>Guests</th>
+                        <th>Bedrooms</th>
+                        <th>Bathrooms</th>
+                        <th className="rounded-tr-xl">Manage Status</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     {properties.length === 0 ? (
                         <tr>
-                            <td colSpan={6} className="text-center py-8 text-base-content/60">
+                            <td colSpan={7} className="text-center py-8 text-gray-500">
                                 No properties found.
                             </td>
                         </tr>
                     ) : (
                         properties.map(property => (
-                            <tr key={property.id} className="hover">
+                            <tr key={property.id} className="border-gray-200 even:bg-gray-50 hover:bg-gray-100">
                                 <td>
-                                    <div className="font-medium">{property.title}</div>
-                                    <div className="text-xs text-base-content/60">
+                                    <div className="font-medium text-[#2E7D32]">{property.title}</div>
+                                    <div className="text-xs text-gray-500">
                                         {property.property_type}
                                     </div>
                                 </td>
-                                <td>{property.city}, {property.country}</td>
-                                <td className="font-medium">
+                                <td className="text-gray-500">{property.city}, {property.country}</td>
+                                <td className="font-medium text-gray-900">
                                     ${Number(property.price_per_night).toFixed(2)}
                                 </td>
-                                <td>{property.max_guests}</td>
-                                <td>
-                                    {property.bedrooms} bd · {property.bathrooms} ba
-                                </td>
+                                <td className="text-gray-500">{property.max_guests}</td>
+                                <td className="text-gray-500">{property.bedrooms}</td>
+                                <td className="text-gray-500">{property.bathrooms}</td>
                                 <td>
                                     <PropertyStatusDropdown property={property} />
                                 </td>
