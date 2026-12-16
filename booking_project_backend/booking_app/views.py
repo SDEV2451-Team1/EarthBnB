@@ -17,6 +17,7 @@ from booking_app.pagination import PropertyPagination
 from booking_app.serializers import (
     CreateUpdatePropertySerializer,
     ReadOnlyPropertySerializer,
+    BookingSerializer
 )
 from core.permissions import IsHostUser
 
@@ -98,3 +99,11 @@ class PropertyViewSet(viewsets.ModelViewSet):
             "earnings_last_30_days": earnings_last_30_days,
         })   
 
+class BookingViewSet(viewsets.ModelViewSet):
+    serializer_class = BookingSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return Booking.objects.filter(guest = self.request.user)
+    def perform_create(self, serializer):
+        serializer.save(guest = self.request.user)
