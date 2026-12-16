@@ -64,3 +64,4 @@ Verify the plan and implementation
 Refactor the PropertyDetailsPage to have an appearance like this mockup
 
 I'm seeing the text as white on white. Fix it
+###
