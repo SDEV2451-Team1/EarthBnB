@@ -81,4 +81,16 @@ Create tests for all components and hooks
 4. **No Frontend Coverage Reporting (-3 pts):** No coverage provider (e.g., `@vitest/coverage-v8`) or `test:coverage` script is configured in package.json to measure exact statement/branch coverage.
    _(Note: Under related item **10.2.6**, `npm run lint` currently fails with 4 ESLint errors across AuthContext.jsx, NotificationContext.jsx, and AddListingPage.jsx.)_"
 
+### Testing
+
+- Review this PR and explain the logic that is being tested and whether you identify any gaps or missing edgecases
+
+### Documentation
+
+- Can you find the definition of what constitutes an overlap in bookings for this project?
+
+- Should the overlap definition be documented in DOCUMENTATION.md?
+
+- Create a new issue for adding the overlap definition to DOCUMENTATION.md
+
 ###
