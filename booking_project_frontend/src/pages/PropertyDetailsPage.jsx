@@ -47,13 +47,14 @@ export default function PropertyDetailsPage() {
   const end = checkOutDate ? new Date(`${checkOutDate}T00:00:00`) : null;
   const numNights =
     start && end && end > start
-      ? Math.round((Date.UTC(end.getFullYear(), end.getMonth(), end.getDate()) -
-          Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) /
-          (1000 * 60 * 60 * 24))
+      ? Math.round(
+          (Date.UTC(end.getFullYear(), end.getMonth(), end.getDate()) -
+            Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) /
+            (1000 * 60 * 60 * 24),
+        )
       : 0;
   const totalPrice = nightlyRate * numNights;
-  const hostName =
-    property.host?.username || property.host?.email || "Host";
+  const hostName = property.host?.username || property.host?.email || "Host";
   const hostInitial = hostName.charAt(0).toUpperCase();
 
   const handleBookingSubmit = async (event) => {
@@ -136,7 +137,7 @@ export default function PropertyDetailsPage() {
                   >
                     <span
                       aria-hidden="true"
-                      className="flex size-[18px] shrink-0 items-center justify-center rounded-full bg-emerald-200 text-xs font-bold text-emerald-800"
+                      className="flex size-4.5 shrink-0 items-center justify-center rounded-full bg-emerald-200 text-xs font-bold text-emerald-800"
                     >
                       ✓
                     </span>
@@ -209,7 +210,9 @@ export default function PropertyDetailsPage() {
                     min={1}
                     max={maxGuests}
                     value={numGuests}
-                    onChange={(event) => setNumGuests(Number(event.target.value))}
+                    onChange={(event) =>
+                      setNumGuests(Number(event.target.value))
+                    }
                     required
                   />
                 </div>
