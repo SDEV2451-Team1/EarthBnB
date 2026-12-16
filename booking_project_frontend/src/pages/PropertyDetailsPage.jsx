@@ -55,11 +55,11 @@ export default function PropertyDetailsPage() {
                   {property.property_type}
                 </span>
               )}
-              <span>{property.bedrooms} beds</span>
+              <span>{property.bedrooms} bed{property.bedrooms == 1 ? "" : "s"}</span>
               <span aria-hidden="true">·</span>
-              <span>{Number(property.bathrooms).toFixed(1)} baths</span>
+              <span>{Number(property.bathrooms).toFixed(1)} bath{property.bathrooms == 1 ? "" : "s"}</span>
               <span aria-hidden="true">·</span>
-              <span>Up to {property.max_guests} guests</span>
+              <span>Up to {property.max_guests} guest{property.max_guests == 1 ? "" : "s"}</span>
               {property.average_rating != null && (
                 <>
                   <span aria-hidden="true">·</span>
