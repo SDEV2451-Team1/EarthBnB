@@ -100,6 +100,10 @@ Notes
 - I'm working on an issue #21 - PropertyPagination 10 results per page please read views.py and pagination.py to get an understanding of the code.
 - Unless the README says otherwise (and I don't see that being the case), then we're sticking to a page size of 10. If you do check the README and it does say otherwise, let me know. Otherwise, feel free to go ahead.
 
+### PropertyViewSet Tests (Issue #29)
+
+- I am now working on issue number 29. The task is test_property_viewset.py list (no filters), all filter types, retrieve, create, update, partial update, delete. I want to do both happy and unhappy paths.
+
 ### Project Documentation (Issue #78)
 
 - I'm now working on issue 78. The task is - DOCUMENTATION.md instructions for running the backend (venv, pip install, migrate, runserver) and frontend (npm install, npm run dev); environment variables (VITE_API_URL). Please do your best to keep language clear and free of extraneous or superfluous adjectives.
@@ -112,7 +116,7 @@ Notes
   - API documentation showing: authentication endpoints, property endpoints with filter parameters, booking endpoints
   - Frontend setup instructions
   - Instructions for running the test suite
-  -
+   
 ### Explain .env and .env.example.
 
 - Explain .env and .env.example to me, and how I would go about setting this up, along with any changes I need to make in settings.py.
