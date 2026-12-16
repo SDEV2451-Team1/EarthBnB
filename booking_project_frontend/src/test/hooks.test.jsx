@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import useAuth from '../hooks/useAuth'
 import { useCreateBooking } from '../hooks/useCreateBooking'
 import useHostDetails from '../hooks/useHostDetails'
+import useHostProperties from '../hooks/useHostProperties'
 import useHostStats from '../hooks/useHostStats'
 import useNotification from '../hooks/useNotification'
 import { useProperties } from '../hooks/useProperties'
@@ -14,6 +15,7 @@ const api = vi.hoisted(() => ({
   createBooking: vi.fn(),
   createProperty: vi.fn(),
   fetchHostDetails: vi.fn(),
+  fetchHostProperties: vi.fn(),
   fetchHostStats: vi.fn(),
   fetchProperties: vi.fn(),
   fetchPropertyDetails: vi.fn(),
@@ -22,6 +24,7 @@ const api = vi.hoisted(() => ({
 vi.mock('../api/bookings', () => ({ createBooking: api.createBooking }))
 vi.mock('../api/hosts', () => ({
   fetchHostDetails: api.fetchHostDetails,
+  fetchHostProperties: api.fetchHostProperties,
   fetchHostStats: api.fetchHostStats,
 }))
 vi.mock('../api/properties', () => ({
@@ -105,6 +108,37 @@ describe('application hooks', () => {
     expect(hostStats.result.current).toMatchObject({
       recentBookings: 9,
       earnings: 1250.5,
+    })
+  })
+
+  it('loads host properties using the selected page and status filters', async () => {
+    api.fetchHostProperties.mockResolvedValue({
+      results: [{ id: 4, title: 'Forest Cabin' }],
+      next: 'https://example.test/properties/?page=2',
+      previous: null,
+    })
+    const { result } = renderHookWithApp(() => ({
+      host: useHostProperties(),
+      filters: usePropertySearchFilters(),
+    }))
+
+    await waitFor(() => expect(result.current.host.properties).toHaveLength(1))
+    expect(api.fetchHostProperties).toHaveBeenCalledWith({ page: 1, status: '' })
+    expect(result.current.host).toMatchObject({
+      properties: [{ id: 4, title: 'Forest Cabin' }],
+      hasNext: true,
+      hasPrevious: false,
+      isError: false,
+    })
+
+    act(() => result.current.filters.updateFilters({ status: 'draft' }))
+    await waitFor(() => {
+      expect(api.fetchHostProperties).toHaveBeenCalledWith({ page: 1, status: 'draft' })
+    })
+
+    act(() => result.current.filters.setPage(2))
+    await waitFor(() => {
+      expect(api.fetchHostProperties).toHaveBeenCalledWith({ page: 2, status: 'draft' })
     })
   })
 
