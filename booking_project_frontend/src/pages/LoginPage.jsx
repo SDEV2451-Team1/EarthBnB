@@ -19,7 +19,7 @@ export default function LoginPage() {
 
   return (
     <MainLayout>
-      <div className="min-h-[calc(100vh-10rem)] w-screen flex items-center justify-center p-4">
+      <div className="min-h-[calc(100vh-10rem)] flex items-center justify-center p-4">
         <div className="card bg-base-100 shadow-lg border border-base-200 w-full max-w-md">
           <div className="card-body">
             <h2 className="card-title text-2xl mb-2 text-green-600 justify-center">
