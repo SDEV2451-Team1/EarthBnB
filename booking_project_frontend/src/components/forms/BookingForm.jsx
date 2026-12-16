@@ -31,10 +31,15 @@ export default function BookingForm({ property }) {
         e.preventDefault()
         clearMessages()
 
+        const today = new Date()
+        today.setHours(0, 0, 0, 0)
+
         let validationError = ''
 
         if (!checkInDate || !checkOutDate) {
             validationError = 'Please enter both check-in and check-out dates.'
+        } else if (new Date(`${checkInDate}T00:00:00`) < today || new Date(`${checkOutDate}T00:00:00`) < today) {
+            validationError = 'Check-in and check-out dates cannot be in the past.'
         } else if (checkOutDate <= checkInDate) {
             validationError = 'Check-out must be after check-in.'
         } else if (!Number.isInteger(numGuests) || numGuests < 1 || numGuests > property.max_guests) {
@@ -56,6 +61,9 @@ export default function BookingForm({ property }) {
             })
 
             setSuccess('Booking created successfully!')
+            setCheckInDate('')
+            setCheckOutDate('')
+            setNumGuests('')
         } catch (error) {
             setError(error.message)
         }
@@ -110,7 +118,7 @@ export default function BookingForm({ property }) {
                     max={property.max_guests}
                     value={numGuests}
                     onChange={e => {
-                        setNumGuests(Number(e.target.value))
+                        setNumGuests(e.target.value === '' ? '' : Number(e.target.value))
                         clearMessages()
                     }}
                     disabled={isCreating}
