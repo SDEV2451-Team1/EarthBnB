@@ -10,7 +10,7 @@ Group your prompts by feature or functionality, and provide the specific prompts
 
 ### Issues and Project setup
 
-### FEATURE NAME HERE
+### General Use
 
 - Write my PR for this feature using this template.
 
@@ -36,6 +36,9 @@ Verification
 Notes
 <Optional: any dependencies, follow-up work, or context for reviewers>
 ```
+
+- Used to sanity check/confirm understanding PR reviews
+- Used to build issues for bug fixes.
 
 ### PropertyViewSet, CreateUpdatePropertySerializer & Property URLs (Issue #19)
 
@@ -86,6 +89,7 @@ Notes
 - Back-to-back same-day turnover should be excluded. If any date overlaps with a date that has already been booked, it should be excluded.
 - When you say property 30, 9, or 25, do you mean that specific ID?
 - I went to test at http://127.0.0.1:8000/api/v1/properties/?check_in=2026-05-15&check_out=2026-05-20 in Postman. Every single property is there.
+
 ### Property Search Filter (Issue #23)
 
 - I'm now working on issue number 23. Search filter - title, description, city, country (case-insensitive) Please read filters.py, view.py, and models.py to get an understanding of the code.

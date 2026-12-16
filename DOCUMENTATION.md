@@ -66,7 +66,19 @@ EarthBnB is a property rental application with a Django REST Framework backend (
    pip install -r requirements.txt
    ```
 
-5. Configure environment variables in `booking_project_backend/.env` (see [Environment Variables](#environment-variables)).
+5. Copy `.env.example` to `.env` and update `SECRET_KEY` (or other values) as needed (see [Environment Variables](#environment-variables)):
+   - **Windows (PowerShell):**
+     ```powershell
+     Copy-Item .env.example .env
+     ```
+   - **Windows (Command Prompt):**
+     ```cmd
+     copy .env.example .env
+     ```
+   - **macOS / Linux:**
+     ```bash
+     cp .env.example .env
+     ```
 
 6. Run database migrations (creates `db.sqlite3`):
 
@@ -126,7 +138,19 @@ python manage.py load_bookings ../data/bookings.csv --guest <username>
    npm install
    ```
 
-3. Configure environment variables in `booking_project_frontend/.env` (see [Environment Variables](#environment-variables)).
+3. Copy `.env.example` to `.env` and update `VITE_API_URL` if needed (see [Environment Variables](#environment-variables)):
+   - **Windows (PowerShell):**
+     ```powershell
+     Copy-Item .env.example .env
+     ```
+   - **Windows (Command Prompt):**
+     ```cmd
+     copy .env.example .env
+     ```
+   - **macOS / Linux:**
+     ```bash
+     cp .env.example .env
+     ```
 
 4. Start the Vite development server:
 
@@ -141,15 +165,18 @@ python manage.py load_bookings ../data/bookings.csv --guest <username>
 - The API client (`src/api/client.js`) reads `VITE_API_URL`, attaches the JWT access token from `localStorage` as a `Bearer` header, and refreshes expired tokens on `401` responses.
 - Keep the backend server running at the URL configured in `VITE_API_URL` while using the frontend.
 - Additional npm scripts:
+  - `npm run test:run` — runs frontend tests
   - `npm run lint` — runs ESLint
   - `npm run build` — creates a production build in `dist/`
   - `npm run preview` — previews the production build locally
 
 ## Environment Variables
 
-Do not commit `.env` files to version control.
+Both the backend and frontend include a `.env.example` file. Copy `.env.example` to `.env` in each directory and change the values (such as `SECRET_KEY`) if needed. Do not commit `.env` files to version control.
 
 ### Backend (`booking_project_backend/.env`)
+
+Copy `booking_project_backend/.env.example` to `booking_project_backend/.env` and update `SECRET_KEY` or other settings if needed.
 
 | Variable        | Required | Example               | Description                                                               |
 | --------------- | -------- | --------------------- | ------------------------------------------------------------------------- |
@@ -166,6 +193,8 @@ ALLOWED_HOSTS=localhost,127.0.0.1
 ```
 
 ### Frontend (`booking_project_frontend/.env`)
+
+Copy `booking_project_frontend/.env.example` to `booking_project_frontend/.env` and update `VITE_API_URL` if needed.
 
 | Variable       | Required | Default                        | Description                                                      |
 | -------------- | -------- | ------------------------------ | ---------------------------------------------------------------- |
@@ -361,17 +390,17 @@ coverage run manage.py test
 coverage report
 ```
 
-### Frontend Checks
+### Frontend Tests
 
-From `booking_project_frontend/`:
+Run frontend tests from `booking_project_frontend/` with `npm run test:run`:
+
+```bash
+npm run test:run
+```
+
+To run ESLint from `booking_project_frontend/`:
 
 ```bash
 npm run lint
-```
-
-If frontend tests (Vitest) are configured in `package.json`, run:
-
-```bash
-npm test
 ```
 
