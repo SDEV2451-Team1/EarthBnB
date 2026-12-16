@@ -64,6 +64,7 @@ Verify the plan and implementation
 Refactor the PropertyDetailsPage to have an appearance like this mockup
 
 I'm seeing the text as white on white. Fix it
+
 ### Frontend Test Suite
 
 Let's go through README 10.2 and set up frontend tests using Vitest and React Testing Library. Ensure the libraries are installed.
@@ -103,4 +104,8 @@ Create tests for all components and hooks
 
 - Create a new issue for adding the overlap definition to DOCUMENTATION.md
 
-###
+### Styling
+
+- Explain why the text on PropertyDetailsPage is dark on white but most other pages/components/forms have white text on white background
+
+- Help select a daisyui theme that matches the project
