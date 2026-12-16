@@ -10,7 +10,7 @@ Group your prompts by feature or functionality, and provide the specific prompts
 
 ### Issues and Project setup
 
-### FEATURE NAME HERE
+### General Use
 
 - Write my PR for this feature using this template.
 
@@ -36,6 +36,9 @@ Verification
 Notes
 <Optional: any dependencies, follow-up work, or context for reviewers>
 ```
+
+- Used to sanity check/confirm understanding PR reviews
+- Used to build issues for bug fixes.
 
 ### PropertyViewSet, CreateUpdatePropertySerializer & Property URLs (Issue #19)
 
@@ -97,6 +100,19 @@ Notes
 - I'm working on an issue #21 - PropertyPagination 10 results per page please read views.py and pagination.py to get an understanding of the code.
 - Unless the README says otherwise (and I don't see that being the case), then we're sticking to a page size of 10. If you do check the README and it does say otherwise, let me know. Otherwise, feel free to go ahead.
 
+### Project Documentation (Issue #78)
+
+- I'm now working on issue 78. The task is - DOCUMENTATION.md instructions for running the backend (venv, pip install, migrate, runserver) and frontend (npm install, npm run dev); environment variables (VITE_API_URL). Please do your best to keep language clear and free of extraneous or superfluous adjectives.
+- Work under the assumption that both the env for frontend and backend are set up, and change the documentation with that assumption.
+- This is everything that it should contain. It needs to be changed to contain:
+  - Project overview and description
+  - Technology stack (Backend: Django, DRF, JWT; Frontend: React, Vite, TanStack Query)
+  - Instructions for running the backend: creating and activating virtual environment, installing dependencies, running migrations, creating a superuser, starting the development server
+  - Instructions for running the frontend: installing dependencies via npm, setting environment variables (VITE_API_URL), starting the development server
+  - API documentation showing: authentication endpoints, property endpoints with filter parameters, booking endpoints
+  - Frontend setup instructions
+  - Instructions for running the test suite
+  -
 ### Explain .env and .env.example.
 
 - Explain .env and .env.example to me, and how I would go about setting this up, along with any changes I need to make in settings.py.
