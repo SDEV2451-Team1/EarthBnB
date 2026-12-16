@@ -95,3 +95,7 @@ Notes
 
 - I'm working on an issue #21 - PropertyPagination 10 results per page please read views.py and pagination.py to get an understanding of the code.
 - Unless the README says otherwise (and I don't see that being the case), then we're sticking to a page size of 10. If you do check the README and it does say otherwise, let me know. Otherwise, feel free to go ahead.
+
+### Property Search Filter Tests (Issue #30)
+
+- I'm working on issue number 30: search filter tests. the task is - Search filter tests - title, description, city, country (match, no-match, case-insensitive, multi-match) please plan for happy path and unhappy path tests.
