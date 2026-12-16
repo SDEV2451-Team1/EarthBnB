@@ -108,3 +108,6 @@ Notes
   - API documentation showing: authentication endpoints, property endpoints with filter parameters, booking endpoints
   - Frontend setup instructions
   - Instructions for running the test suite
+### Property Search Filter Tests (Issue #30)
+
+- I'm working on issue number 30: search filter tests. the task is - Search filter tests - title, description, city, country (match, no-match, case-insensitive, multi-match) please plan for happy path and unhappy path tests.
