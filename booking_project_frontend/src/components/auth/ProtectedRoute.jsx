@@ -13,7 +13,7 @@ export default function ProtectedRoute({ requiredRole, children }) {
   if (requiredRole && user.role !== requiredRole) {
     return (
       <MainLayout>
-      <div className="flex min-h-[40vh] items-center">
+      <div className="flex min-h-[40vh] justify-center items-center">
         <div className="card bg-base-100 shadow-xl border border-base-200 max-w-md w-full">
           <div className="card-body items-center text-center gap-3">
             <h2 className="card-title text-xl font-bold">Unauthorized</h2>
