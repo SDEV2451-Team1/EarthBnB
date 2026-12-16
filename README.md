@@ -637,11 +637,9 @@ Essentially if a property has a booking with a check-in and check-out date that 
 1. Ensure all backend tests pass by running the test suite.
 2. Generate a test coverage report to verify at least 80% code coverage.
 3. Set up frontend tests using Vitest and React Testing Library.
-4. Run frontend tests from `booking_project_frontend/` with `npm run test:run`.
-5. Generate the frontend coverage report with `npm run test:coverage`; the HTML report is written to `booking_project_frontend/coverage/`.
-6. Create tests for key frontend components, hooks, API modules, and utilities.
-7. Ensure the code follows PEP 8 style guidelines on the backend.
-8. Use proper formatting and linting on both backend and frontend.
+4. Create tests for key frontend components and hooks.
+5. Ensure the code follows PEP 8 style guidelines on the backend.
+6. Use proper formatting and linting on both backend and frontend.
 
 #### 10.3 Environment Variables and Configuration
 1. Document all required environment variables for both frontend and backend.
