@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 import MainLayout from "../components/layout/MainLayout";
 import useAuth from "../hooks/useAuth";
 import useHostDetails from "../hooks/useHostDetails";
@@ -18,8 +17,12 @@ const STATUS_TABS = [
 ];
 
 export default function HostDetailsPage() {
+  const { id } = useParams();
   const { user } = useAuth();
+  const isWrongHost =
+    Boolean(id) && user?.id != null && String(user.id) !== String(id);
   const { host, isError, isLoading, error } = useHostDetails();
+
   const {
     properties,
     hasNext,
@@ -27,24 +30,21 @@ export default function HostDetailsPage() {
     isError: isPropertiesError,
     error: propertiesError,
   } = useHostProperties();
-  const { filters, updateFilters, setPage } = usePropertySearchFilters();
-  const [statusFilter, setStatusFilter] = useState(filters?.status ?? "");
+
+  const { filters, updateFilters } = usePropertySearchFilters();
+  const status = filters?.status ?? "";
 
   function handleStatusTabChange(nextStatus) {
-    setStatusFilter(() => {
-      updateFilters({ status: nextStatus });
-      return nextStatus;
-    });
-    setPage(1);
+    updateFilters({ status: nextStatus, page: 1 });
   }
 
-  const hostName = host?.username ?? user?.username ?? "Host";
+  const hostName = host?.username || user?.username || "Host";
   const hostInitial = hostName.charAt(0).toUpperCase();
 
   const sidebar = (
     <ul className="menu p-0 gap-1 w-full">
       {STATUS_TABS.map((tab) => {
-        const isActive = statusFilter === tab.value;
+        const isActive = status === tab.value;
         return (
           <li key={tab.value}>
             <button
@@ -61,6 +61,26 @@ export default function HostDetailsPage() {
       })}
     </ul>
   );
+  if (isWrongHost)
+    return (
+      <MainLayout>
+        <div className="flex min-h-[40vh] justify-center items-center">
+          <div className="card bg-base-100 shadow-xl border border-base-200 max-w-md w-full">
+            <div className="card-body items-center text-center gap-3">
+              <h2 className="card-title text-xl font-bold">Unauthorized</h2>
+              <p className="text-sm text-base-content/70">
+                You can only view and manage your own host dashboard.
+              </p>
+              <div className="card-actions mt-2">
+                <Link to="/" className="btn bg-green-600 text-white btn-sm">
+                  Back to Home
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </MainLayout>
+    );
 
   if (isLoading) {
     return (
