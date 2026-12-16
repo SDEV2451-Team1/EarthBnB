@@ -100,3 +100,7 @@ Notes
 ### Explain .env and .env.example.
 
 - Explain .env and .env.example to me, and how I would go about setting this up, along with any changes I need to make in settings.py.
+
+### Property Search Filter Tests (Issue #30)
+
+- I'm working on issue number 30: search filter tests. the task is - Search filter tests - title, description, city, country (match, no-match, case-insensitive, multi-match) please plan for happy path and unhappy path tests.
