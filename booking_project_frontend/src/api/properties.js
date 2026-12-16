@@ -35,8 +35,9 @@ const FILTER_MAP = {
 export async function fetchProperties(filters = {}) {
   const params = new URLSearchParams();
 
-  Object.entries(filters).map(([filter, value]) => {
-    if (value) params.set(FILTER_MAP[filter], value);
+  Object.entries(filters).forEach(([filter, value]) => {
+    const param = FILTER_MAP[filter];
+    if (value && param) params.set(param, value);
   });
 
   const queryString = params.toString();
