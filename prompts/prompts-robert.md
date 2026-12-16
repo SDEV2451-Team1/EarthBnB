@@ -64,6 +64,7 @@ Verify the plan and implementation
 Refactor the PropertyDetailsPage to have an appearance like this mockup
 
 I'm seeing the text as white on white. Fix it
+
 ### Frontend Test Suite
 
 Let's go through README 10.2 and set up frontend tests using Vitest and React Testing Library. Ensure the libraries are installed.
@@ -94,6 +95,8 @@ Create tests for all components and hooks
 ### Testing
 
 - Review this PR and explain the logic that is being tested and whether you identify any gaps or missing edgecases
+
+- Examine the current frontend test suite and identify gaps especially be concerned with components/forms/pages/hooks that are not tested. Once the gaps/components/forms/pages/hooks are identified update the frontend test suite to test those parts of the frontend.
 
 ### Documentation
 

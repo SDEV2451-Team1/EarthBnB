@@ -1,5 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { useLocation } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import AddListingForm from '../components/forms/AddListingForm'
 import BookingForm from '../components/forms/BookingForm'
 import LoginForm from '../components/forms/LoginForm'
 import SearchPropertiesForm from '../components/forms/SearchPropertiesForm'
@@ -8,10 +10,46 @@ import PropertyTypeFilter from '../components/forms/filters/PropertyTypeFilter'
 import { useCreateBooking } from '../hooks/useCreateBooking'
 import { renderWithApp } from './test-utils'
 
+const listingMocks = vi.hoisted(() => ({ submitCreateProperty: vi.fn() }))
+vi.mock('../hooks/useProperties', () => ({
+  useProperties: () => ({
+    submitCreateProperty: listingMocks.submitCreateProperty,
+    isCreating: false,
+  }),
+}))
+
 vi.mock('../hooks/useCreateBooking', () => ({ useCreateBooking: vi.fn() }))
+
+function CurrentPath() {
+  const location = useLocation()
+  return <output>{location.pathname}</output>
+}
+
+function fillListingForm() {
+  const values = {
+    Title: '  Lakeside Cabin  ',
+    Description: '  Quiet place by the lake.  ',
+    'Property Type': 'house',
+    Address: '  12 Shore Road  ',
+    City: '  Banff  ',
+    'State / Province': '  Alberta  ',
+    'Postal Code': '  T1L 1A1  ',
+    Country: '  Canada  ',
+    Bedrooms: '2',
+    Bathrooms: '1.5',
+    'Max Guests': '4',
+    'Price per Night': '175',
+  }
+
+  Object.entries(values).forEach(([label, value]) => {
+    fireEvent.change(screen.getByLabelText(label), { target: { value } })
+  })
+}
 
 describe('forms and search filters', () => {
   beforeEach(() => {
+    listingMocks.submitCreateProperty.mockReset()
+    listingMocks.submitCreateProperty.mockResolvedValue({ id: 21 })
     useCreateBooking.mockReturnValue({
       submitCreateBooking: vi.fn().mockResolvedValue({ id: 21 }),
       isCreating: false,
@@ -34,6 +72,74 @@ describe('forms and search filters', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sign In' }))
 
     expect(onSubmit).toHaveBeenCalledWith({ username: 'renter', password: 'safe-password' })
+  })
+
+  it('validates required listing fields before calling the create hook', () => {
+    const showToastNotification = vi.fn()
+    renderWithApp(<AddListingForm />, { showToastNotification })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Create Listing' }))
+
+    expect(screen.getByText('Please fill in all required fields.')).toBeInTheDocument()
+    expect(listingMocks.submitCreateProperty).not.toHaveBeenCalled()
+    expect(showToastNotification).toHaveBeenCalledWith(
+      'Please fill in all required fields.',
+      'error',
+    )
+  })
+
+  it('submits normalized listing data, notifies success, and returns to the host page', async () => {
+    const showToastNotification = vi.fn()
+    renderWithApp(
+      <>
+        <AddListingForm />
+        <CurrentPath />
+      </>,
+      { user: { id: 5, role: 'host' }, showToastNotification },
+    )
+    fillListingForm()
+    fireEvent.click(screen.getByRole('button', { name: 'Create Listing' }))
+
+    await waitFor(() => {
+      expect(listingMocks.submitCreateProperty).toHaveBeenCalledWith({
+        title: 'Lakeside Cabin',
+        description: 'Quiet place by the lake.',
+        property_type: 'house',
+        address: '12 Shore Road',
+        city: 'Banff',
+        state_province: 'Alberta',
+        postal_code: 'T1L 1A1',
+        country: 'Canada',
+        bedrooms: 2,
+        bathrooms: 1.5,
+        max_guests: 4,
+        price_per_night: 175,
+        status: 'draft',
+      })
+    })
+    expect(showToastNotification).toHaveBeenCalledWith(
+      'Property created successfully!',
+      'success',
+    )
+    expect(screen.getByText('/hosts/5')).toBeInTheDocument()
+  })
+
+  it('shows listing API errors and keeps the user on the form', async () => {
+    listingMocks.submitCreateProperty.mockRejectedValue(new Error('Title is unavailable.'))
+    const showToastNotification = vi.fn()
+    renderWithApp(
+      <>
+        <AddListingForm />
+        <CurrentPath />
+      </>,
+      { user: { id: 5, role: 'host' }, showToastNotification },
+    )
+    fillListingForm()
+    fireEvent.click(screen.getByRole('button', { name: 'Create Listing' }))
+
+    expect(await screen.findByText('Title is unavailable.')).toBeInTheDocument()
+    expect(showToastNotification).toHaveBeenCalledWith('Title is unavailable.', 'error')
+    expect(screen.getByText('/')).toBeInTheDocument()
   })
 
   it('validates paired search dates and applies valid search criteria', async () => {
