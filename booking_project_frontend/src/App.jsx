@@ -9,7 +9,6 @@ import LoginPage from "./pages/LoginPage";
 import HomePage from "./pages/HomePage";
 import PropertyDetailsPage from "./pages/PropertyDetailsPage";
 import AddListingPage from "./pages/AddListingPage";
-import ProtectedRoute from "./components/auth/ProtectedRoute";
 
 const queryClient = new QueryClient();
 
@@ -30,7 +29,7 @@ function App() {
                       <PropertyDetailsPage />
                     </ProtectedRoute>
                   }
-                />    
+                />
                 <Route
                   path="/hosts/:id"
                   element={

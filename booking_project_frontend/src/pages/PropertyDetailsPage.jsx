@@ -1,17 +1,11 @@
-import { useState } from "react";
 import { Link, useParams } from "react-router";
 import MainLayout from "../components/layout/MainLayout";
+import BookingForm from "../components/forms/BookingForm";
 import usePropertyDetails from "../hooks/usePropertyDetails";
-import { useCreateBooking } from "../hooks/useCreateBooking";
 
 export default function PropertyDetailsPage() {
   const { id } = useParams();
   const { property, isLoading, isError, error } = usePropertyDetails(id);
-  const { submitCreateBooking, isCreating } = useCreateBooking();
-
-  const [checkInDate, setCheckInDate] = useState("");
-  const [checkOutDate, setCheckOutDate] = useState("");
-  const [numGuests, setNumGuests] = useState(1);
 
   if (isLoading) {
     return (
@@ -41,38 +35,8 @@ export default function PropertyDetailsPage() {
     );
   }
 
-  const nightlyRate = Number(property.price_per_night) || 0;
-  const maxGuests = Number(property.max_guests) || 1;
-  const start = checkInDate ? new Date(`${checkInDate}T00:00:00`) : null;
-  const end = checkOutDate ? new Date(`${checkOutDate}T00:00:00`) : null;
-  const numNights =
-    start && end && end > start
-      ? Math.round(
-          (Date.UTC(end.getFullYear(), end.getMonth(), end.getDate()) -
-            Date.UTC(start.getFullYear(), start.getMonth(), start.getDate())) /
-            (1000 * 60 * 60 * 24),
-        )
-      : 0;
-  const totalPrice = nightlyRate * numNights;
   const hostName = property.host?.username || property.host?.email || "Host";
   const hostInitial = hostName.charAt(0).toUpperCase();
-
-  const handleBookingSubmit = async (event) => {
-    event.preventDefault();
-    if (!checkInDate || !checkOutDate || numNights <= 0) {
-      return;
-    }
-
-    await submitCreateBooking({
-      propertyId: property.id,
-      checkInDate,
-      checkOutDate,
-      numGuests: Number(numGuests),
-    });
-    setCheckInDate("");
-    setCheckOutDate("");
-    setNumGuests(1);
-  };
 
   return (
     <MainLayout>
@@ -94,6 +58,8 @@ export default function PropertyDetailsPage() {
               <span>{property.bedrooms} beds</span>
               <span aria-hidden="true">·</span>
               <span>{Number(property.bathrooms).toFixed(1)} baths</span>
+              <span aria-hidden="true">·</span>
+              <span>Up to {property.max_guests} guests</span>
               {property.average_rating != null && (
                 <>
                   <span aria-hidden="true">·</span>
@@ -152,95 +118,7 @@ export default function PropertyDetailsPage() {
         <aside className="w-full lg:pt-1">
           <div className="card rounded-xl border border-gray-200 bg-white shadow-md">
             <div className="card-body gap-4 p-5">
-              <div className="flex items-baseline justify-between border-b border-gray-200 pb-4">
-                <span className="text-2xl font-bold text-green-600">
-                  ${nightlyRate.toFixed(0)}
-                </span>
-                <span className="text-sm text-gray-500">/ night</span>
-              </div>
-
-              <form onSubmit={handleBookingSubmit} className="space-y-3">
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="form-control">
-                    <label
-                      htmlFor="check-in"
-                      className="mb-1 text-[11px] font-medium uppercase text-gray-600"
-                    >
-                      Check-in
-                    </label>
-                    <input
-                      id="check-in"
-                      type="date"
-                      className="input input-sm input-bordered w-full border-gray-300 bg-white text-gray-900"
-                      value={checkInDate}
-                      onChange={(event) => setCheckInDate(event.target.value)}
-                      required
-                    />
-                  </div>
-                  <div className="form-control">
-                    <label
-                      htmlFor="check-out"
-                      className="mb-1 text-[11px] font-medium uppercase text-gray-600"
-                    >
-                      Check-out
-                    </label>
-                    <input
-                      id="check-out"
-                      type="date"
-                      className="input input-sm input-bordered w-full border-gray-300 bg-white text-gray-900"
-                      value={checkOutDate}
-                      min={checkInDate || undefined}
-                      onChange={(event) => setCheckOutDate(event.target.value)}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="form-control">
-                  <label
-                    htmlFor="guest-count"
-                    className="mb-1 text-[11px] font-medium uppercase text-gray-600"
-                  >
-                    Guests
-                  </label>
-                  <input
-                    id="guest-count"
-                    type="number"
-                    className="input input-sm input-bordered w-full border-gray-300 bg-white text-gray-900"
-                    min={1}
-                    max={maxGuests}
-                    value={numGuests}
-                    onChange={(event) =>
-                      setNumGuests(Number(event.target.value))
-                    }
-                    required
-                  />
-                </div>
-
-                <div className="form-control">
-                  <label
-                    htmlFor="total-price"
-                    className="mb-1 text-[11px] font-medium uppercase text-gray-600"
-                  >
-                    Total price
-                  </label>
-                  <input
-                    id="total-price"
-                    type="text"
-                    className="input input-sm input-bordered w-full border-gray-300 bg-gray-100 text-gray-900"
-                    value={numNights > 0 ? `$${totalPrice.toFixed(2)}` : "—"}
-                    readOnly
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="btn min-h-9 h-9 w-full border-0 bg-green-600 text-sm text-white hover:bg-green-700"
-                  disabled={isCreating || numNights <= 0}
-                >
-                  {isCreating ? "Booking..." : "Reserve"}
-                </button>
-              </form>
+              <BookingForm property={property} />
             </div>
           </div>
         </aside>
