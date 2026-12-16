@@ -54,6 +54,16 @@ Prefer the README specs over the description in todo.md.
 
 I had Copilot Chat implement the changes, then the thought occurred to me that all I have in the task is the page and that the page is just a presentational component for the form. Copilot implemented the form but as Shaun is doing the form I just left commented out the import and calling of the form and he can uncomment those lines once he's implemented the form itself.
 
+### PropertyDetailsPage
+
+/plan Let's implement the PropertyDetailsPage.
+If a required component/hook/API hasn't been implemented use mockdata
+
+Verify the plan and implementation
+
+Refactor the PropertyDetailsPage to have an appearance like this mockup
+
+I'm seeing the text as white on white. Fix it
 ### Frontend Test Suite
 
 Let's go through README 10.2 and set up frontend tests using Vitest and React Testing Library. Ensure the libraries are installed.
