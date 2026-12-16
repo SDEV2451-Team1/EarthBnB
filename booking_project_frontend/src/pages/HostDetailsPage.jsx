@@ -129,7 +129,7 @@ export default function HostDetailsPage() {
           isError={isPropertiesError}
           error={propertiesError}
         />
-        <SearchResultsPagination hasNext={hasNext}/>
+        <SearchResultsPagination hasNext={hasNext} />
       </div>
     </MainLayout>
   );
