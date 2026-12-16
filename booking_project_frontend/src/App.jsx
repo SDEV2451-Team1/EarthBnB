@@ -3,9 +3,11 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import { NotificationProvider } from "./contexts/NotificationContext";
 import { AuthProvider } from "./contexts/AuthContext";
 import { PropertySearchFiltersProvider } from "./contexts/PropertySearchFiltersContext";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
 import HostDetailsPage from "./pages/HostDetailsPage";
 import LoginPage from "./pages/LoginPage";
 import HomePage from "./pages/HomePage";
+import PropertyDetailsPage from "./pages/PropertyDetailsPage";
 
 const queryClient = new QueryClient();
 
@@ -19,13 +21,22 @@ function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
- <Route path="/hosts/:id"
-  element={
-    <ProtectedRoute requiredRole="host">
-      <HostDetailsPage />
-    </ProtectedRoute>
-  }
-/>
+                <Route
+                  path="/properties/:id"
+                  element={
+                    <ProtectedRoute>
+                      <PropertyDetailsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/hosts/:id"
+                  element={
+                    <ProtectedRoute requiredRole="host">
+                      <HostDetailsPage />
+                    </ProtectedRoute>
+                  }
+                />
               </Routes>
             </PropertySearchFiltersProvider>
           </AuthProvider>
