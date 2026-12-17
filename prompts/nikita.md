@@ -20,3 +20,22 @@
 - Integrate a mapping library (e.g., Leaflet or Google Maps) to display property locations on a map.
 - Show property markers on the map based on their address or geolocation data."
 **Usage:** This prompt was used to break down the map view feature into three structured and manageable GitHub issues, giving clear insight into what needed to be completed.
+
+### Using openfreemap.org for customizing the map component base layer
+**Prompt:** "I am installing leaflet maplibre-gl @maplibre/maplibre-gl-leaflet and this is the code that it tells me to use:
+import * as L from 'leaflet'
+import { maplibreGL } from '@maplibre/maplibre-gl-leaflet'
+import { setWorkerUrl } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
+import 'leaflet/dist/leaflet.css'
+import 'maplibre-gl/dist/maplibre-gl.css'
+
+// Vite worker setup
+setWorkerUrl(workerUrl)
+
+const map = L.map('map').setView([52.517, 13.388], 10)
+maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty' }).addTo(map)
+
+How do I use this in my react component?
+"
+**Usage:** I was not familiar with how to integrate the boilerplate code from https://openfreemap.org/quick_start/ into a React project, so I used this prompt to see how it would work inside the component that renders the map.
