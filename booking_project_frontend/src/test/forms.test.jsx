@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import AddListingForm from '../components/forms/AddListingForm'
 import BookingForm from '../components/forms/BookingForm'
 import LoginForm from '../components/forms/LoginForm'
+import RegisterForm from '../components/forms/RegisterForm'
 import SearchPropertiesForm from '../components/forms/SearchPropertiesForm'
 import PropertyPriceFilter from '../components/forms/filters/PropertyPriceFilter'
 import PropertyTypeFilter from '../components/forms/filters/PropertyTypeFilter'
@@ -74,6 +75,54 @@ describe('forms and search filters', () => {
     expect(onSubmit).toHaveBeenCalledWith({ username: 'renter', password: 'safe-password' })
   })
 
+  it('submits the entered registration details and selected role', () => {
+    const onSubmit = vi.fn()
+    render(<RegisterForm onSubmit={onSubmit} />)
+
+    expect(screen.getByLabelText('Role')).toHaveValue('guest')
+
+    fireEvent.change(screen.getByLabelText('Username'), {
+      target: { value: 'newhost' },
+    })
+    fireEvent.change(screen.getByLabelText('Email'), {
+      target: { value: 'newhost@example.com' },
+    })
+    fireEvent.change(screen.getByLabelText('Password'), {
+      target: { value: 'safe-password' },
+    })
+    fireEvent.change(screen.getByLabelText('Role'), {
+      target: { value: 'host' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Register' }))
+
+    expect(onSubmit).toHaveBeenCalledWith({
+      username: 'newhost',
+      email: 'newhost@example.com',
+      password: 'safe-password',
+      role: 'host',
+    })
+  })
+
+  it('limits registration roles to guest and host', () => {
+    render(<RegisterForm onSubmit={vi.fn()} />)
+
+    const roles = screen.getAllByRole('option').map((option) => option.value)
+
+    expect(roles).toEqual(['guest', 'host'])
+  })
+
+  it('prevents registration submissions while loading', () => {
+    const onSubmit = vi.fn()
+    render(<RegisterForm onSubmit={onSubmit} isLoading />)
+
+    const button = screen.getByRole('button', { name: '' })
+
+    expect(button).toBeDisabled()
+    fireEvent.click(button)
+    fireEvent.submit(button.closest('form'))
+    expect(onSubmit).not.toHaveBeenCalled()
+  })
+
   it('validates required listing fields before calling the create hook', () => {
     const showToastNotification = vi.fn()
     renderWithApp(<AddListingForm />, { showToastNotification })
@@ -117,6 +166,7 @@ describe('forms and search filters', () => {
         status: 'draft',
       })
     })
+
     expect(showToastNotification).toHaveBeenCalledWith(
       'Property created successfully!',
       'success',

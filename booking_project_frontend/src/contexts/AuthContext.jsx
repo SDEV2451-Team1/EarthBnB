@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import {
   fetchMe,
   loginUser,
+  registerUser,
   refreshToken as refreshTokenApi,
 } from "../api/auth";
 import { setAuthCallbacks } from "../api/client";
@@ -15,6 +16,7 @@ import {
   setRefreshToken,
   setStoredUser,
 } from "../api/tokenStorage";
+import { formatApiErrors } from "../utils/formatErrors";
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const AuthContext = createContext(null);
@@ -117,6 +119,19 @@ export function AuthProvider({ children }) {
     },
   });
 
+  const registerMutation = useMutation({
+    mutationFn: async (formData) => {
+      const res = await registerUser(formData);
+
+      if (!res.ok) {
+        const err = await res.json().catch(() => null);
+        throw new Error(err ? formatApiErrors(err) : "Registration failed.");
+      }
+
+      return res.json();
+    },
+  });
+
   const logoutMutation = useMutation({
     mutationFn: async () => {
       clearAuthState();
@@ -131,6 +146,9 @@ export function AuthProvider({ children }) {
     refresh: onTokenRefresh,
     isLoggingIn: loginMutation.isPending,
     loginError: loginMutation.error,
+    register: registerMutation.mutateAsync,
+    isRegistering: registerMutation.isPending,
+    registerError: registerMutation.error,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
