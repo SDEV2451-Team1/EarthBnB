@@ -18,12 +18,19 @@
 //        spreading each property object as props (key={property.id})
 //      - <SearchResultsPagination /> below the grid
 
+import usePropertySearchFilters from '../../hooks/usePropertySearchFilters';
 import { useProperties } from '../../hooks/useProperties'
 import PropertyCard from './PropertyCard'
 import SearchResultsPagination from './SearchResultsPagination'
+import { useEffect } from 'react'
 
 export default function SearchResults() {
     const { properties, count, isLoading, isError, hasNext } = useProperties()
+    const { setPage } = usePropertySearchFilters();
+
+    useEffect(() => {
+        setPage(1)
+    }, [])
 
     if (isLoading) {
         return (
