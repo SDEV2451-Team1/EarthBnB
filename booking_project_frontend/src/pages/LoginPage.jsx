@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
 import MainLayout from "../components/layout/MainLayout";
 import LoginForm from "../components/forms/LoginForm";
 import useAuth from "../hooks/useAuth";
@@ -31,6 +31,12 @@ export default function LoginPage() {
               </div>
             )}
             <LoginForm onSubmit={handleSubmit} isLoading={isLoggingIn} />
+            <p className="text-center text-sm mt-2">
+              Don't have an account?{" "}
+              <Link to="/register" className="link text-green-600">
+                Register
+              </Link>
+            </p>
           </div>
         </div>
       </div>
