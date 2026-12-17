@@ -185,9 +185,11 @@ describe('forms and search filters', () => {
     fireEvent.change(screen.getByLabelText('Property Type'), {
       target: { value: 'villa' },
     })
-    fireEvent.change(screen.getByLabelText('Maximum price'), {
+    const maxPriceInput = screen.getByLabelText('Maximum price')
+    fireEvent.change(maxPriceInput, {
       target: { value: '300' },
     })
+    fireEvent.pointerUp(maxPriceInput)
     fireEvent.change(screen.getByLabelText('Minimum price'), {
       target: { value: '500' },
     })

@@ -1,5 +1,5 @@
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import viewsets
+from rest_framework import mixins, viewsets
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import AllowAny, BasePermission, IsAuthenticated
 from rest_framework.decorators import action
@@ -88,10 +88,14 @@ class PropertyViewSet(viewsets.ModelViewSet):
         total_listings = Property.objects.filter(host = request.user).count()
 
         recent_bookings = Booking.objects.filter(
-            property__host = request.user,
-            created_at__gte = thirty_days_ago,)
+            property__host=request.user,
+            created_at__gte=thirty_days_ago,
+        ).exclude(status="cancelled")
         bookings_last_30_days = recent_bookings.count()
-        earnings_last_30_days = recent_bookings.aggregate(total = Sum("total_price"))["total"] or Decimal(0.00)
+        earnings_last_30_days = (
+            recent_bookings.aggregate(total=Sum("total_price"))["total"]
+            or Decimal("0.00")
+        )
         return Response(
         {
             "total_listings": total_listings,
@@ -99,11 +103,17 @@ class PropertyViewSet(viewsets.ModelViewSet):
             "earnings_last_30_days": earnings_last_30_days,
         })   
 
-class BookingViewSet(viewsets.ModelViewSet):
+class BookingViewSet(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.CreateModelMixin,
+    viewsets.GenericViewSet,
+):
     serializer_class = BookingSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        return Booking.objects.filter(guest = self.request.user)
+        return Booking.objects.filter(guest=self.request.user)
+
     def perform_create(self, serializer):
-        serializer.save(guest = self.request.user)
+        serializer.save(guest=self.request.user)
