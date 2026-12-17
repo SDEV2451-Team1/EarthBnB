@@ -31,9 +31,8 @@ export default function HostDetailsPage() {
     error: propertiesError,
   } = useHostProperties();
 
-  const { filters, updateFilters } = usePropertySearchFilters();
-  const status = filters?.status ?? "";
-  const { setPage } = usePropertySearchFilters();
+const { filters, updateFilters, setPage } = usePropertySearchFilters();
+const status = filters?.status ?? "";
 
   useEffect(() => {
     setPage(1);
