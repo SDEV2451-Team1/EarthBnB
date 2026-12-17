@@ -39,3 +39,11 @@ maplibreGL({ style: 'https://tiles.openfreemap.org/styles/liberty' }).addTo(map)
 How do I use this in my react component?
 "
 **Usage:** I was not familiar with how to integrate the boilerplate code from https://openfreemap.org/quick_start/ into a React project, so I used this prompt to see how it would work inside the component that renders the map.
+
+### Changing backend to convert addresses to coordinates using geopy package
+**Prompt:** "I need to get coordinates for addresses using geopy, how can I integrate it into my backend?"
+- **Context Attached:**
+- `booking_app/models.py`
+- `booking_app/serializers.py`
+
+**Usage:** I was looking for a way to convert my property addresses and tack on coordinates using geopy through the backend. The response gave me ways to revise my `models.py` and `serializers.py` and provided me with a management command file.
