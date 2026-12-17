@@ -9,6 +9,7 @@ import LoginPage from "./pages/LoginPage";
 import HomePage from "./pages/HomePage";
 import PropertyDetailsPage from "./pages/PropertyDetailsPage";
 import AddListingPage from "./pages/AddListingPage";
+import EditListingPage from "./pages/EditListingPage";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +44,14 @@ function App() {
                   element={
                     <ProtectedRoute requiredRole="host">
                       <AddListingPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/listings/:id/edit"
+                  element={
+                    <ProtectedRoute requiredRole="host">
+                      <EditListingPage />
                     </ProtectedRoute>
                   }
                 />
