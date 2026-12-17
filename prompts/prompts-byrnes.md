@@ -141,6 +141,21 @@ Notes
   - Help me update documentation with this.
 - This looks good. Just don't forget to add the short links like it says in point 2.
 
+### Public User Registration Endpoint (Registration Issue #1)
+
+- Im working on this issue, issue 1 of Earthbnb_registration. Add public user registration endpoint # 1
+  - Goal: Implement the public account-creation API required by the registration challenge.
+  - Work:
+    - Add `POST /api/v1/auth/register/` to the auth URL configuration.
+    - Validate required `username`, `email`, `password`, and `role` fields; allow only `guest` and `host` roles.
+    - Reject duplicate usernames and emails and return useful field-level errors for invalid input.
+    - Create users through Django's password-hashing flow; never return the password.
+    - Return a safe user profile on success (for example: `id`, `username`, `email`, and `role`) with `201 Created`.
+  - Acceptance criteria:
+    - A valid guest or host request creates a user with a hashed password.
+    - Missing/invalid fields and duplicate username/email requests return `400` validation responses.
+    - Public registration cannot create an admin account, and the response does not expose password data.
+- Don't do tests, as tests is a separate issue.
 ### Add Amenities to Add Listing Form
 
 - I just found that you currently can't add amenities to the listing in the Add Listing form. Please help me build a plan to fix this.
@@ -196,3 +211,13 @@ Notes
 - Okay, now start on issue 5, the final one.
 - Okay, everything, all four, should be merged now.
 
+### Registration Endpoint Tests (Registration Issue #2)
+
+- I'm working on the issue for registration of add registration endpoint tests #2 the task test text is as follows:
+  - Cover successful registration for both guest and host roles.
+  - Verify the created password is hashed and is not included in the response.
+  - Cover missing/invalid fields, unsupported roles, and duplicate usernames/emails.
+  - Verify only the intended HTTP method is accepted if this is not already covered.
+  - Please build tests for both happy and unhappy paths.
+- Okay, how do I pull a fork main down?
+- Oh, I misunderstood. You can go ahead and import `allow any` in core views.py.

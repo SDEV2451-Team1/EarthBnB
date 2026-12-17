@@ -28,6 +28,28 @@ Authorization: Bearer <access_token>
   "role": "guest | host"
 }
 ```
+#### Register — Response Body
+```json
+{
+  "id": 1,
+  "username": "new_guest",
+  "email": "new_guest@example.com",
+  "role": "guest"
+}
+```
+
+Validation rules on `POST /api/v1/auth/register/`:
+- All four fields are required.
+- Usernames and emails must be unique.
+- Emails must be valid and are normalized to lowercase.
+- Only `guest` and `host` roles are accepted.
+- Passwords must pass Django's password validation.
+- Passwords are hashed and are not included in the response.
+- Successful registration returns `201 Created`.
+- Invalid submissions return `400 Bad Request` with validation errors.
+- GET, PUT, PATCH, and DELETE requests return `405 Method Not Allowed`.
+
+Users can sign in through the login endpoint after successful registration.
 
 #### Login — Request Body
 ```json

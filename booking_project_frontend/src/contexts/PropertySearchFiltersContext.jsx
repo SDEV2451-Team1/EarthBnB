@@ -6,7 +6,7 @@ export const PropertySearchFiltersContext = createContext(null)
 const defaultFilters = {
     search: '',
     min_price: 0,
-    max_price: 10000,
+    max_price: 1000,
     property_type: '',
     check_in_date: '',
     check_out_date: '',
