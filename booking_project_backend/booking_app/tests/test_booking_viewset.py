@@ -419,6 +419,18 @@ class BookingViewSetTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
 
+    def test_disallowed_http_methods_return_method_not_allowed(self):
+        self.client.force_authenticate(user=self.guest)
+        detail_url = self._detail_url(self.guest_booking.id)
+
+        put_response = self.client.put(detail_url, {"num_guests": 1}, format="json")
+        patch_response = self.client.patch(detail_url, {"num_guests": 1}, format="json")
+        delete_response = self.client.delete(detail_url)
+
+        self.assertEqual(put_response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+        self.assertEqual(patch_response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+        self.assertEqual(delete_response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED)
+
 
 class BookingSerializerTests(TestCase):
     """Direct unit tests for BookingSerializer validation and saving."""

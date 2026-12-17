@@ -5,11 +5,13 @@ import App from '../App'
 const mocks = vi.hoisted(() => ({
   useHostDetails: vi.fn(),
   useHostProperties: vi.fn(),
+  useHostStats: vi.fn(),
   useProperties: vi.fn(),
   usePropertyDetails: vi.fn(),
 }))
 vi.mock('../hooks/useHostDetails', () => ({ default: mocks.useHostDetails }))
 vi.mock('../hooks/useHostProperties', () => ({ default: mocks.useHostProperties }))
+vi.mock('../hooks/useHostStats', () => ({ default: mocks.useHostStats }))
 vi.mock('../hooks/usePropertyDetails', () => ({ default: mocks.usePropertyDetails }))
 vi.mock('../hooks/useProperties', () => ({ useProperties: mocks.useProperties }))
 
@@ -52,6 +54,14 @@ describe('application routing', () => {
         status: 'published',
       }],
       hasNext: false,
+      isLoading: false,
+      isError: false,
+    })
+    mocks.useHostStats.mockReset()
+    mocks.useHostStats.mockReturnValue({
+      totalListings: 1,
+      recentBookings: 0,
+      earnings: 0,
       isLoading: false,
       isError: false,
     })

@@ -7,6 +7,7 @@ import HostPropertyTable from "../components/host/HostPropertyTable";
 import usePropertySearchFilters from "../hooks/usePropertySearchFilters";
 import HostStatsSection from "../components/host/HostStatsSection";
 import SearchResultsPagination from "../components/property/SearchResultsPagination";
+import { useEffect } from "react";
 
 const STATUS_TABS = [
   { value: "", label: "All" },
@@ -22,7 +23,6 @@ export default function HostDetailsPage() {
   const isWrongHost =
     Boolean(id) && user?.id != null && String(user.id) !== String(id);
   const { host, isError, isLoading, error } = useHostDetails();
-
   const {
     properties,
     hasNext,
@@ -31,8 +31,12 @@ export default function HostDetailsPage() {
     error: propertiesError,
   } = useHostProperties();
 
-  const { filters, updateFilters } = usePropertySearchFilters();
-  const status = filters?.status ?? "";
+const { filters, updateFilters, setPage } = usePropertySearchFilters();
+const status = filters?.status ?? "";
+
+  useEffect(() => {
+    setPage(1);
+  }, []);
 
   function handleStatusTabChange(nextStatus) {
     updateFilters({ status: nextStatus, page: 1 });
