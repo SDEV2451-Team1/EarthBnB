@@ -14,3 +14,9 @@
   - Low-res screenshot of "Property Details Page"
   - `MainLayout.jsx`
 - **Usage:** Used the generated placeholder views strictly in the PR testing instructions for reviewers to visualize and interact with the sidebar component. Not included in the codebase
+
+### Creating issues for Challenge: Implement a Map View for Property Listings
+**Prompt:** "Can you separate this into three github issues:
+- Integrate a mapping library (e.g., Leaflet or Google Maps) to display property locations on a map.
+- Show property markers on the map based on their address or geolocation data."
+**Usage:** This prompt was used to break down the map view feature into three structured and manageable GitHub issues, giving clear insight into what needed to be completed.
