@@ -111,3 +111,7 @@ Create tests for all components and hooks
 - Explain why the text on PropertyDetailsPage is dark on white but most other pages/components/forms have white text on white background
 
 - Help select a daisyui theme that matches the project
+
+### Search Filters Update
+
+- Update the Search Filter to update onPointerUp and onKeyUp while refactoring so the bar has $1000 max price per night
