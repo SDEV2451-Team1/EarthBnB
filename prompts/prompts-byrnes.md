@@ -189,6 +189,28 @@ Notes
 - [Quoted: "Decouple Host Dashboard pagination & status from Home Page search filters..."] Don't do this part because someone else is working on it. Also, check that the frontend tests all make sense and work correctly first, and remake a plan including them and excluding the pagination.
 - Apparently, I need to create an issue for this.
 
+### Edit Property Page Challenge (Issues #1–#5)
+
+- I need issues for the edit property page challenge.
+- [Quoted: "Optional Issue 6 (If Editing Amenities Is In Scope)..."] When you say "if editing amenities is in scope," do you mean editing the amenities themselves or editing which amenities the property has?
+- Okay, I want you to look at the PR for the fork Earthbnb_Amenities and remake this plan with the assumption that that is merged into main.
+- Okay, give me these in an easy copy-pasteable format.
+- Give me a branch for issue 1.
+- I want to branch off of Edit Property Main.
+- Okay, now start on issue 1.
+- Commit message and PR for issue 1, please.
+- okay new branch for issue 2
+- I want you to branch off of `editproperty` main and just treat `editproperty`, or the first branch, as something that has already been merged.
+- Yes, start on issue 2.
+- Yes, make sure there's a note at the top. Talking about how number one needs to be merged first
+- Accidentally created the pull request on the main instead of the fork. How do I create the pull request on the fork after closing the request on the main?
+- okay now onto the branch for issue 3
+- This looks good. Just making sure that you're taking into account the first two PRs.
+- okay now issue 4
+- it looks good do both
+- Okay, now start on issue 5, the final one.
+- Okay, everything, all four, should be merged now.
+
 ### Registration Endpoint Tests (Registration Issue #2)
 
 - I'm working on the issue for registration of add registration endpoint tests #2 the task test text is as follows:

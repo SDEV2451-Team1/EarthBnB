@@ -1,10 +1,12 @@
 import { Link, useParams } from "react-router";
 import MainLayout from "../components/layout/MainLayout";
 import BookingForm from "../components/forms/BookingForm";
+import useAuth from "../hooks/useAuth";
 import usePropertyDetails from "../hooks/usePropertyDetails";
 
 export default function PropertyDetailsPage() {
   const { id } = useParams();
+  const { user } = useAuth();
   const { property, isLoading, isError, error } = usePropertyDetails(id);
 
   if (isLoading) {
@@ -37,15 +39,29 @@ export default function PropertyDetailsPage() {
 
   const hostName = property.host?.username || property.host?.email || "Host";
   const hostInitial = hostName.charAt(0).toUpperCase();
+  const isOwner =
+    user?.id != null &&
+    property.host?.id != null &&
+    String(user.id) === String(property.host.id);
 
   return (
     <MainLayout>
       <div className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-8 px-5 pb-12 pt-3 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,0.9fr)] lg:gap-7">
         <div className="min-w-0">
           <header className="border-b border-gray-200 pb-6">
-            <h1 className="text-2xl font-bold leading-tight sm:text-3xl">
-              {property.title}
-            </h1>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <h1 className="text-2xl font-bold leading-tight sm:text-3xl">
+                {property.title}
+              </h1>
+              {isOwner && (
+                <Link
+                  to={`/listings/${property.id}/edit`}
+                  className="btn btn-sm bg-green-600 text-white hover:bg-green-700 shrink-0"
+                >
+                  Edit Listing
+                </Link>
+              )}
+            </div>
             <p className="mt-2 text-sm">
               {property.city}, {property.country}
             </p>

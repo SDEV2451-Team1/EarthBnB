@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import PropertyStatusDropdown from './PropertyStatusDropdown'
 
 export default function HostPropertyTable({ properties = [], isLoading, isError, error }) {
@@ -29,14 +30,15 @@ export default function HostPropertyTable({ properties = [], isLoading, isError,
                         <th>Guests</th>
                         <th>Bedrooms</th>
                         <th>Bathrooms</th>
-                        <th className="rounded-tr-xl">Manage Status</th>
+                        <th>Manage Status</th>
+                        <th className="rounded-tr-xl">Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     {properties.length === 0 ? (
                         <tr>
-                            <td colSpan={7} className="text-center py-8 text-gray-500">
+                            <td colSpan={8} className="text-center py-8 text-gray-500">
                                 No properties found.
                             </td>
                         </tr>
@@ -58,6 +60,14 @@ export default function HostPropertyTable({ properties = [], isLoading, isError,
                                 <td className="text-gray-500">{property.bathrooms}</td>
                                 <td>
                                     <PropertyStatusDropdown property={property} />
+                                </td>
+                                <td>
+                                    <Link
+                                        to={`/listings/${property.id}/edit`}
+                                        className="btn btn-outline btn-xs"
+                                    >
+                                        Edit
+                                    </Link>
                                 </td>
                             </tr>
                         ))
