@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { fetchAmenities } from '../api/amenities'
 import { fetchMe, loginUser, refreshToken, registerUser } from '../api/auth'
 import { createBooking } from '../api/bookings'
 import {
@@ -173,5 +174,16 @@ describe('API endpoint modules', () => {
     await expect(createProperty({ price_per_night: -1 })).rejects.toThrow(
       'price_per_night: Must be positive.',
     )
+  })
+
+  it('fetches available amenities and throws on error responses', async () => {
+    const amenities = [{ id: 1, name: 'Wi-Fi', description: '' }]
+    apiClient.mockResolvedValue(response(amenities))
+
+    await expect(fetchAmenities()).resolves.toEqual(amenities)
+    expect(apiClient).toHaveBeenCalledWith('/amenities/')
+
+    apiClient.mockResolvedValue(response(null, { ok: false, status: 500 }))
+    await expect(fetchAmenities()).rejects.toThrow('Failed to fetch amenities')
   })
 })

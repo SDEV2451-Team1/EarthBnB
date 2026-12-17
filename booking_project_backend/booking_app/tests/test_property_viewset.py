@@ -904,3 +904,59 @@ class PropertyDeleteViewTests(PropertyViewSetBaseTestCase):
         self.client.force_authenticate(user=self.host)
         response = self.client.delete(self.detail_url(99999))
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+
+class AmenityViewSetTests(PropertyViewSetBaseTestCase):
+    """Tests for GET /api/v1/amenities/."""
+
+    def test_list_amenities_returns_all_sorted_publicly(self):
+        url = reverse("amenity-list")
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIsInstance(response.data, list)
+        self.assertEqual(
+            response.data,
+            [
+                {
+                    "id": self.parking.id,
+                    "name": "Parking",
+                    "description": "Free driveway parking",
+                },
+                {
+                    "id": self.pool.id,
+                    "name": "Pool",
+                    "description": "Private swimming pool",
+                },
+                {
+                    "id": self.wifi.id,
+                    "name": "Wi-Fi",
+                    "description": "High-speed wireless internet",
+                },
+            ],
+        )
+
+    def test_retrieve_amenity_succeeds_publicly(self):
+        url = reverse("amenity-detail", kwargs={"pk": self.wifi.id})
+        response = self.client.get(url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["id"], self.wifi.id)
+        self.assertEqual(response.data["name"], "Wi-Fi")
+
+    def test_amenities_endpoint_is_read_only(self):
+        self.client.force_authenticate(user=self.host)
+
+        post_response = self.client.post(
+            reverse("amenity-list"), {"name": "Sauna"}, format="json"
+        )
+        self.assertEqual(
+            post_response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED
+        )
+
+        delete_response = self.client.delete(
+            reverse("amenity-detail", kwargs={"pk": self.wifi.id})
+        )
+        self.assertEqual(
+            delete_response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED
+        )
