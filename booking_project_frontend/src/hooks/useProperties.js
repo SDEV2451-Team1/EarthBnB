@@ -21,6 +21,8 @@ export function useProperties() {
     mutationFn: createProperty,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["properties"] });
+      queryClient.invalidateQueries({ queryKey: ["host-properties"] });
+      queryClient.invalidateQueries({ queryKey: ["host-stats"] });
     },
   });
 

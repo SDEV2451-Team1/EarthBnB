@@ -116,7 +116,7 @@ Notes
   - API documentation showing: authentication endpoints, property endpoints with filter parameters, booking endpoints
   - Frontend setup instructions
   - Instructions for running the test suite
-   
+
 ### Explain .env and .env.example.
 
 - Explain .env and .env.example to me, and how I would go about setting this up, along with any changes I need to make in settings.py.
@@ -141,3 +141,16 @@ Notes
   - Help me update documentation with this.
 - This looks good. Just don't forget to add the short links like it says in point 2.
 
+### Bug Fixes, Cleanup & Frontend Test Review
+
+- Help me fix these issues.
+  - Functional / Data Issues:
+    - Shared `filters.page` between Home Page and Host Dashboard (`HostDetailsPage.jsx`, `useHostProperties.js`): If you browse to Page 2+ on Home Page and then open "My Host Profile" (when the host only has 1 page of listings), `/api/v1/properties/host_properties/?page=2` returns 404 and displays an error until you click a status tab.
+    - Host Dashboard cache not invalidated after creating a listing (`useProperties.js`): `createPropertyMutation` only invalidates `['properties']`, not `['host-properties']` or `['host-stats']`, so redirecting back to `/hosts/:id` after adding a listing can show stale listings/stats until refetched.
+    - `host_stats` includes cancelled bookings (`views.py`): `recent_bookings` doesn't exclude `status="cancelled"`, so cancelled bookings currently count toward `bookings_last_30_days` and `earnings_last_30_days`. (Using `Decimal("0.00")` instead of `Decimal(0.00)` also keeps formatting consistent.)
+  - Minor Cleanup:
+    - `BookingViewSet` (`views.py`): Uses `ModelViewSet` (allowing PUT/PATCH/DELETE), while docs only specify GET and POST.
+    - `core/admin.py`: Uses `admin.site.register(UserProfile)` instead of `UserAdmin`, so users created via Django Admin don't get hashed passwords.
+    - Unused props/imports: `AddListingPage.jsx` passes `onSuccess`/`onError` that `AddListingForm` ignores, and `core/views.py` has an unused `AllowAny` import.
+- [Quoted: "Decouple Host Dashboard pagination & status from Home Page search filters..."] Don't do this part because someone else is working on it. Also, check that the frontend tests all make sense and work correctly first, and remake a plan including them and excluding the pagination.
+- Apparently, I need to create an issue for this.
