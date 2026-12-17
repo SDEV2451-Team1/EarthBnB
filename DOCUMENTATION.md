@@ -316,7 +316,8 @@ Me response body:
   "bathrooms": 1.0,
   "max_guests": 2,
   "price_per_night": "99.99",
-  "status": "draft | published | paused | archived"
+  "status": "draft | published | paused | archived",
+  "amenities": [1, 2]
 }
 ```
 
@@ -371,6 +372,30 @@ Validation rules on `POST /api/v1/bookings/`:
 - `check_out_date` must be after `check_in_date`.
 - `num_guests` must not exceed the property's `max_guests`.
 - Requested dates must not overlap with an existing `pending` or `confirmed` booking for the same property (see [Booking Overlap Definition](#booking-overlap-definition)).
+
+### Amenity Endpoints (`/api/v1/amenities/`)
+
+| Method | Endpoint                 | Description                                  | Auth Required |
+| ------ | ------------------------ | -------------------------------------------- | ------------- |
+| GET    | `/api/v1/amenities/`     | List all available amenities sorted by name  | No            |
+| GET    | `/api/v1/amenities/{id}/` | Retrieve a single amenity                   | No            |
+
+List amenities response body:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Air Conditioning",
+    "description": ""
+  },
+  {
+    "id": 2,
+    "name": "Wi-Fi",
+    "description": ""
+  }
+]
+```
 
 Additional endpoint notes are also available in [booking_project_backend/README.md](booking_project_backend/README.md).
 

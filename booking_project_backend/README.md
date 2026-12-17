@@ -131,7 +131,8 @@ Users can sign in through the login endpoint after successful registration.
   "bathrooms": 1.0,
   "max_guests": 2,
   "price_per_night": "99.99",
-  "status": "draft | published | paused | archived"
+  "status": "draft | published | paused | archived",
+  "amenities": [1, 2]
 }
 ```
 
@@ -179,3 +180,29 @@ Users can sign in through the login endpoint after successful registration.
   "total_price": "299.97",
   "created_at": "ISO 8601 datetime"
 }
+```
+
+---
+
+### Amenities (`/api/v1/amenities/`)
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| GET | `/api/v1/amenities/` | List all available amenities | No |
+| GET | `/api/v1/amenities/{id}/` | Get details of a specific amenity | No |
+
+#### List Amenities — Response Body
+```json
+[
+  {
+    "id": 1,
+    "name": "Air Conditioning",
+    "description": ""
+  },
+  {
+    "id": 2,
+    "name": "Wi-Fi",
+    "description": ""
+  }
+]
+```
