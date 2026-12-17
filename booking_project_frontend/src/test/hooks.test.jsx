@@ -10,7 +10,7 @@ import useNotification from '../hooks/useNotification'
 import { useProperties } from '../hooks/useProperties'
 import usePropertyDetails from '../hooks/usePropertyDetails'
 import { usePropertySearchFilters } from '../hooks/usePropertySearchFilters'
-import { renderHookWithApp } from './test-utils'
+import { createTestQueryClient, renderHookWithApp } from './test-utils'
 
 const api = vi.hoisted(() => ({
   createBooking: vi.fn(),
@@ -81,7 +81,9 @@ describe('application hooks', () => {
       results: [{ id: 3, title: 'Forest Cabin' }],
     })
     api.createProperty.mockResolvedValue({ id: 4 })
-    const { result } = renderHookWithApp(() => useProperties())
+    const queryClient = createTestQueryClient()
+    const invalidateQueries = vi.spyOn(queryClient, 'invalidateQueries')
+    const { result } = renderHookWithApp(() => useProperties(), { queryClient })
 
     await waitFor(() => expect(result.current.properties).toHaveLength(1))
     expect(result.current.count).toBe(1)
@@ -91,6 +93,9 @@ describe('application hooks', () => {
       await result.current.submitCreateProperty({ title: 'Lake House' })
     })
     expect(api.createProperty.mock.calls[0][0]).toEqual({ title: 'Lake House' })
+    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ['properties'] })
+    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ['host-properties'] })
+    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ['host-stats'] })
   })
 
   it('loads host details and maps host statistic fields', async () => {

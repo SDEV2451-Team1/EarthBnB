@@ -381,9 +381,27 @@ class HostStatsActionTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["total_listings"], 0)
         self.assertEqual(response.data["bookings_last_30_days"], 0)
+        self.assertEqual(str(response.data["earnings_last_30_days"]), "0.00")
+
+    def test_host_stats_excludes_cancelled_recent_bookings(self):
+        Booking.objects.create(
+            property=self.prop_1,
+            guest=self.guest,
+            check_in_date=date(2027, 8, 1),
+            check_out_date=date(2027, 8, 5),
+            num_guests=2,
+            status="cancelled",
+            created_at=timezone.now() - timedelta(days=3),
+        )
+        self.client.force_authenticate(user=self.host)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["bookings_last_30_days"], 2)
         self.assertEqual(
             Decimal(str(response.data["earnings_last_30_days"])),
-            Decimal("0.00"),
+            Decimal("800.00"),
         )
 
     # ------------------------------------------------------------------
