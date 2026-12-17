@@ -115,3 +115,7 @@ Create tests for all components and hooks
 ### Search Filters Update
 
 - Update the Search Filter to update onPointerUp and onKeyUp while refactoring so the bar has $1000 max price per night
+
+### Deployment
+
+- I had a conversation with Gemini on how to deploy the app. It guided me through much of the configuration and provider selection. I found a couple databases on Neon that I had created in semester one.
