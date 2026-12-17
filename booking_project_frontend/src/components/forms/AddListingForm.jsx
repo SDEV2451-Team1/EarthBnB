@@ -1,11 +1,17 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useProperties } from '../../hooks/useProperties'
+import useAmenities from '../../hooks/useAmenities'
 import useAuth from '../../hooks/useAuth'
 import useNotification from '../../hooks/useNotification'
 
 export default function AddListingForm() {
     const { submitCreateProperty, isCreating } = useProperties()
+    const {
+        amenities,
+        isLoading: isLoadingAmenities,
+        isError: isAmenitiesError,
+    } = useAmenities()
     const { user } = useAuth()
     const { showToastNotification } = useNotification()
     const navigate = useNavigate()
@@ -23,7 +29,16 @@ export default function AddListingForm() {
     const [maxGuests, setMaxGuests] = useState('')
     const [pricePerNight, setPricePerNight] = useState('')
     const [status, setStatus] = useState('draft')
+    const [selectedAmenities, setSelectedAmenities] = useState([])
     const [error, setError] = useState('')
+
+    function toggleAmenity(amenityId) {
+        setSelectedAmenities((prev) =>
+            prev.includes(amenityId)
+                ? prev.filter((id) => id !== amenityId)
+                : [...prev, amenityId]
+        )
+    }
 
     async function handleSubmit(e) {
         e.preventDefault()
@@ -65,6 +80,7 @@ export default function AddListingForm() {
                 max_guests: Number(maxGuests),
                 price_per_night: Number(pricePerNight),
                 status,
+                amenities: selectedAmenities,
             })
 
             showToastNotification('Property created successfully!', 'success')
@@ -277,6 +293,43 @@ export default function AddListingForm() {
                     </select>
                 </div>
             </div>
+
+            <fieldset className="flex flex-col gap-2">
+                <legend>Amenities</legend>
+                {isLoadingAmenities && (
+                    <div className="flex items-center gap-2 text-sm text-base-content/70">
+                        <span className="loading loading-spinner loading-xs" />
+                        <span>Loading amenities...</span>
+                    </div>
+                )}
+                {isAmenitiesError && (
+                    <div className="alert alert-warning text-sm">
+                        Could not load amenities. You can still create the listing without them.
+                    </div>
+                )}
+                {!isLoadingAmenities && !isAmenitiesError && amenities.length === 0 && (
+                    <p className="text-sm text-base-content/70">No amenities available.</p>
+                )}
+                {!isLoadingAmenities && !isAmenitiesError && amenities.length > 0 && (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {amenities.map((amenity) => (
+                            <label
+                                key={amenity.id}
+                                className="flex items-center gap-2 cursor-pointer text-sm"
+                            >
+                                <input
+                                    type="checkbox"
+                                    className="checkbox checkbox-sm"
+                                    checked={selectedAmenities.includes(amenity.id)}
+                                    onChange={() => toggleAmenity(amenity.id)}
+                                    disabled={isCreating}
+                                />
+                                <span>{amenity.name}</span>
+                            </label>
+                        ))}
+                    </div>
+                )}
+            </fieldset>
 
             {error && (
                 <div className="alert alert-error">

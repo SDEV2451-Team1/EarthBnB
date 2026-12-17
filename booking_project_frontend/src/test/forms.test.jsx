@@ -10,12 +10,19 @@ import PropertyTypeFilter from '../components/forms/filters/PropertyTypeFilter'
 import { useCreateBooking } from '../hooks/useCreateBooking'
 import { renderWithApp } from './test-utils'
 
-const listingMocks = vi.hoisted(() => ({ submitCreateProperty: vi.fn() }))
+const listingMocks = vi.hoisted(() => ({
+  submitCreateProperty: vi.fn(),
+  useAmenities: vi.fn(),
+}))
 vi.mock('../hooks/useProperties', () => ({
   useProperties: () => ({
     submitCreateProperty: listingMocks.submitCreateProperty,
     isCreating: false,
   }),
+}))
+vi.mock('../hooks/useAmenities', () => ({
+  default: listingMocks.useAmenities,
+  useAmenities: listingMocks.useAmenities,
 }))
 
 vi.mock('../hooks/useCreateBooking', () => ({ useCreateBooking: vi.fn() }))
@@ -50,6 +57,16 @@ describe('forms and search filters', () => {
   beforeEach(() => {
     listingMocks.submitCreateProperty.mockReset()
     listingMocks.submitCreateProperty.mockResolvedValue({ id: 21 })
+    listingMocks.useAmenities.mockReset()
+    listingMocks.useAmenities.mockReturnValue({
+      amenities: [
+        { id: 1, name: 'Wi-Fi', description: '' },
+        { id: 2, name: 'Pool', description: '' },
+        { id: 3, name: 'Parking', description: '' },
+      ],
+      isLoading: false,
+      isError: false,
+    })
     useCreateBooking.mockReturnValue({
       submitCreateBooking: vi.fn().mockResolvedValue({ id: 21 }),
       isCreating: false,
@@ -115,6 +132,7 @@ describe('forms and search filters', () => {
         max_guests: 4,
         price_per_night: 175,
         status: 'draft',
+        amenities: [],
       })
     })
     expect(showToastNotification).toHaveBeenCalledWith(
@@ -122,6 +140,54 @@ describe('forms and search filters', () => {
       'success',
     )
     expect(screen.getByText('/hosts/5')).toBeInTheDocument()
+  })
+
+  it('toggles selected amenities and submits their IDs with the listing', async () => {
+    renderWithApp(<AddListingForm />, {
+      user: { id: 5, role: 'host' },
+      showToastNotification: vi.fn(),
+    })
+    fillListingForm()
+
+    fireEvent.click(screen.getByLabelText('Wi-Fi'))
+    fireEvent.click(screen.getByLabelText('Parking'))
+    fireEvent.click(screen.getByLabelText('Parking'))
+    fireEvent.click(screen.getByLabelText('Pool'))
+    fireEvent.click(screen.getByRole('button', { name: 'Create Listing' }))
+
+    await waitFor(() => {
+      expect(listingMocks.submitCreateProperty).toHaveBeenCalledWith(
+        expect.objectContaining({ amenities: [1, 2] }),
+      )
+    })
+  })
+
+  it('renders loading, empty, and error states for listing amenities', () => {
+    listingMocks.useAmenities.mockReturnValue({
+      amenities: [],
+      isLoading: true,
+      isError: false,
+    })
+    const { rerender } = renderWithApp(<AddListingForm />)
+    expect(screen.getByText('Loading amenities...')).toBeInTheDocument()
+
+    listingMocks.useAmenities.mockReturnValue({
+      amenities: [],
+      isLoading: false,
+      isError: false,
+    })
+    rerender(<AddListingForm />)
+    expect(screen.getByText('No amenities available.')).toBeInTheDocument()
+
+    listingMocks.useAmenities.mockReturnValue({
+      amenities: [],
+      isLoading: false,
+      isError: true,
+    })
+    rerender(<AddListingForm />)
+    expect(
+      screen.getByText('Could not load amenities. You can still create the listing without them.'),
+    ).toBeInTheDocument()
   })
 
   it('shows listing API errors and keeps the user on the form', async () => {

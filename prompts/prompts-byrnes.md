@@ -141,6 +141,25 @@ Notes
   - Help me update documentation with this.
 - This looks good. Just don't forget to add the short links like it says in point 2.
 
+### Add Amenities to Add Listing Form
+
+- I just found that you currently can't add amenities to the listing in the Add Listing form. Please help me build a plan to fix this.
+- Don't implement yet. To make sure I understand, this would create a selection of amenities from the amenities that exist in the data from the loading of properties. You then, using the amenity serializer and the amenity model, allow you to get the amenities, which allow it to be allowed for searching later or filtering later.
+  - Adds an amenities route, which I'm not sure is necessary.
+  - It would do a backend test for a list of amenities.
+  - Update the API doc, which makes sense.
+  - In the frontend, it would do the fetch to fetch the amenities from the backend.
+  - Would use the amenities to allow amenities to be queried, as well as loading them from the backend.
+  - I would update the add listing form, which would have a section to select amenities based off of the amenity IDs, just like checkboxes or something, which you are fetching from the backend.
+  - It would show a loading while the amenities are loading, but an empty message if none exist, and a warning if the fetch fails.
+  - It would add amenities into the creation of the property payload, just to make sure that property payload would be able to be handled if you did add selected amenities into it.
+  - You would add tests for all of the frontend amenities.
+  Does that sound correct?
+- [Quoted: "README.md: Documented GET /api/v1/amenities/, GET /api/v1/amenities/{id}/, and the optional \"amenities\" array on property creation/updates."] This is the wrong README. Remove it from here and add it to the DOCUMENTATION.md.
+- I guess that kind of makes sense. It's in both, so you can add it back to the README.
+- What is a good branch name for adding amenities and implementing this plan?
+- give me an issue with all of this.
+
 ### Bug Fixes, Cleanup & Frontend Test Review
 
 - Help me fix these issues.

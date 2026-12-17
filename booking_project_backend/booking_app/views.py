@@ -12,12 +12,13 @@ from decimal import Decimal
 from django.db.models import Sum
 
 from booking_app.filters import PropertyFilter
-from booking_app.models import Property, Booking
+from booking_app.models import Amenity, Booking, Property
 from booking_app.pagination import PropertyPagination
 from booking_app.serializers import (
+    AmenitySerializer,
+    BookingSerializer,
     CreateUpdatePropertySerializer,
     ReadOnlyPropertySerializer,
-    BookingSerializer
 )
 from core.permissions import IsHostUser
 
@@ -116,4 +117,13 @@ class BookingViewSet(
         return Booking.objects.filter(guest=self.request.user)
 
     def perform_create(self, serializer):
-        serializer.save(guest=self.request.user)
+        serializer.save(guest = self.request.user)
+
+
+class AmenityViewSet(viewsets.ReadOnlyModelViewSet):
+    """Read-only viewset for listing available property amenities."""
+
+    queryset = Amenity.objects.all()
+    serializer_class = AmenitySerializer
+    permission_classes = [AllowAny]
+    pagination_class = None

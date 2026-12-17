@@ -10,12 +10,17 @@ import PropertyDetailsPage from '../pages/PropertyDetailsPage'
 import { renderWithApp } from './test-utils'
 
 const mocks = vi.hoisted(() => ({
+  useAmenities: vi.fn(),
   useHostDetails: vi.fn(),
   useHostProperties: vi.fn(),
   useProperties: vi.fn(),
   usePropertyDetails: vi.fn(),
   useHostStats: vi.fn(),
   updateProperty: vi.fn(),
+}))
+vi.mock('../hooks/useAmenities', () => ({
+  default: mocks.useAmenities,
+  useAmenities: mocks.useAmenities,
 }))
 vi.mock('../hooks/useHostDetails', () => ({ default: mocks.useHostDetails }))
 vi.mock('../hooks/useHostProperties', () => ({ default: mocks.useHostProperties }))
@@ -49,6 +54,12 @@ function PropertyDetailsRoute() {
 
 describe('application pages', () => {
   beforeEach(() => {
+    mocks.useAmenities.mockReset()
+    mocks.useAmenities.mockReturnValue({
+      amenities: [],
+      isLoading: false,
+      isError: false,
+    })
     mocks.useHostDetails.mockReset()
     mocks.useProperties.mockReset()
     mocks.useProperties.mockReturnValue({
