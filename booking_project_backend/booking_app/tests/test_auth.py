@@ -1,12 +1,301 @@
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.hashers import is_password_usable
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 from rest_framework_simplejwt.tokens import AccessToken, RefreshToken
 
 User = get_user_model()
+
+
+class RegistrationEndpointTests(APITestCase):
+    """Happy-path and unhappy-path tests for POST /api/v1/auth/register/."""
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.register_url = reverse("auth-register")
+        cls.login_url = reverse("auth-login")
+        cls.valid_password = "StrongRegPass123!"
+
+        cls.existing_user = User.objects.create_user(
+            username="existing_user",
+            email="existing_user@example.com",
+            password=cls.valid_password,
+            role=User.ROLE_GUEST,
+        )
+
+    def _build_payload(self, **overrides):
+        payload = {
+            "username": "new_user",
+            "email": "new_user@example.com",
+            "password": self.valid_password,
+            "role": User.ROLE_GUEST,
+        }
+        payload.update(overrides)
+        return payload
+
+    # ------------------------------------------------------------------
+    # Happy path tests
+    # ------------------------------------------------------------------
+
+    def test_register_succeeds_for_both_guest_and_host_roles(self):
+        cases = [
+            (User.ROLE_GUEST, "new_guest", "new_guest@example.com"),
+            (User.ROLE_HOST, "new_host", "new_host@example.com"),
+        ]
+
+        for role, username, email in cases:
+            with self.subTest(role=role):
+                response = self.client.post(
+                    self.register_url,
+                    self._build_payload(username=username, email=email, role=role),
+                    format="json",
+                )
+
+                self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+                created_user = User.objects.get(username=username)
+                self.assertEqual(created_user.role, role)
+                self.assertEqual(created_user.email, email)
+                self.assertTrue(created_user.is_active)
+                self.assertEqual(
+                    response.data,
+                    {
+                        "id": created_user.id,
+                        "username": username,
+                        "email": email,
+                        "role": role,
+                    },
+                )
+                self.assertNotIn("password", response.data)
+
+    def test_register_hashes_password_excludes_it_from_response_and_allows_login(self):
+        payload = self._build_payload(
+            username="hashed_user",
+            email="hashed_user@example.com",
+        )
+
+        response = self.client.post(self.register_url, payload, format="json")
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertNotIn("password", response.data)
+
+        created_user = User.objects.get(username="hashed_user")
+        self.assertNotEqual(created_user.password, self.valid_password)
+        self.assertTrue(is_password_usable(created_user.password))
+        self.assertTrue(created_user.check_password(self.valid_password))
+        self.assertFalse(created_user.check_password("WrongPassword999!"))
+
+        # Confirm the newly registered user can immediately log in
+        login_response = self.client.post(
+            self.login_url,
+            {"username": "hashed_user", "password": self.valid_password},
+            format="json",
+        )
+        self.assertEqual(login_response.status_code, status.HTTP_200_OK)
+        self.assertIn("access", login_response.data)
+        self.assertIn("refresh", login_response.data)
+
+    def test_register_normalizes_email_to_lowercase(self):
+        response = self.client.post(
+            self.register_url,
+            self._build_payload(
+                username="mixed_case_email_user",
+                email="  NewHost@Example.COM  ",
+                role=User.ROLE_HOST,
+            ),
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.data["email"], "newhost@example.com")
+        created_user = User.objects.get(username="mixed_case_email_user")
+        self.assertEqual(created_user.email, "newhost@example.com")
+
+    # ------------------------------------------------------------------
+    # Unhappy path tests
+    # ------------------------------------------------------------------
+
+    def test_register_with_missing_or_blank_fields_returns_bad_request(self):
+        initial_count = User.objects.count()
+        cases = [
+            ("empty_payload", {}, ("username", "email", "password", "role")),
+            (
+                "missing_username",
+                {
+                    "email": "no_user@example.com",
+                    "password": self.valid_password,
+                    "role": User.ROLE_GUEST,
+                },
+                ("username",),
+            ),
+            (
+                "missing_email",
+                {
+                    "username": "no_email_user",
+                    "password": self.valid_password,
+                    "role": User.ROLE_GUEST,
+                },
+                ("email",),
+            ),
+            (
+                "missing_password",
+                {
+                    "username": "no_pass_user",
+                    "email": "no_pass@example.com",
+                    "role": User.ROLE_GUEST,
+                },
+                ("password",),
+            ),
+            (
+                "missing_role",
+                {
+                    "username": "no_role_user",
+                    "email": "no_role@example.com",
+                    "password": self.valid_password,
+                },
+                ("role",),
+            ),
+            ("blank_username", self._build_payload(username=""), ("username",)),
+            ("blank_email", self._build_payload(email=""), ("email",)),
+            ("blank_password", self._build_payload(password=""), ("password",)),
+            ("blank_role", self._build_payload(role=""), ("role",)),
+        ]
+
+        for label, payload, expected_errors in cases:
+            with self.subTest(case=label):
+                response = self.client.post(
+                    self.register_url, payload, format="json"
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                for field in expected_errors:
+                    self.assertIn(field, response.data)
+
+        self.assertEqual(User.objects.count(), initial_count)
+
+    def test_register_with_invalid_email_returns_bad_request(self):
+        initial_count = User.objects.count()
+
+        response = self.client.post(
+            self.register_url,
+            self._build_payload(email="not-a-valid-email"),
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("email", response.data)
+        self.assertEqual(User.objects.count(), initial_count)
+
+    def test_register_with_invalid_username_returns_bad_request(self):
+        initial_count = User.objects.count()
+
+        response = self.client.post(
+            self.register_url,
+            self._build_payload(username="invalid username"),
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("username", response.data)
+        self.assertEqual(User.objects.count(), initial_count)
+
+    def test_register_with_weak_or_invalid_password_returns_bad_request(self):
+        initial_count = User.objects.count()
+        cases = [
+            ("too_short", "Short1!"),
+            ("all_numeric", "1234567890"),
+            ("common_password", "password123"),
+            ("similar_to_username", "new_user123!"),
+        ]
+
+        for label, bad_password in cases:
+            with self.subTest(case=label):
+                response = self.client.post(
+                    self.register_url,
+                    self._build_payload(password=bad_password),
+                    format="json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("password", response.data)
+
+        self.assertEqual(User.objects.count(), initial_count)
+
+    def test_register_with_unsupported_role_returns_bad_request(self):
+        initial_count = User.objects.count()
+
+        for unsupported_role in (User.ROLE_ADMIN, "superuser", "manager"):
+            with self.subTest(role=unsupported_role):
+                response = self.client.post(
+                    self.register_url,
+                    self._build_payload(role=unsupported_role),
+                    format="json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("role", response.data)
+
+        self.assertEqual(User.objects.count(), initial_count)
+
+    def test_register_with_duplicate_username_returns_bad_request(self):
+        initial_count = User.objects.count()
+
+        response = self.client.post(
+            self.register_url,
+            self._build_payload(
+                username=self.existing_user.username,
+                email="unique_email@example.com",
+            ),
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("username", response.data)
+        self.assertEqual(User.objects.count(), initial_count)
+
+    def test_register_with_duplicate_email_returns_bad_request(self):
+        initial_count = User.objects.count()
+        cases = [
+            ("exact_duplicate", self.existing_user.email),
+            ("case_insensitive_duplicate", self.existing_user.email.upper()),
+            (
+                "padded_case_insensitive_duplicate",
+                f"  {self.existing_user.email.upper()}  ",
+            ),
+        ]
+
+        for label, duplicate_email in cases:
+            with self.subTest(case=label):
+                response = self.client.post(
+                    self.register_url,
+                    self._build_payload(
+                        username=f"unique_user_{label}",
+                        email=duplicate_email,
+                    ),
+                    format="json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("email", response.data)
+
+        self.assertEqual(User.objects.count(), initial_count)
+
+    def test_register_disallowed_http_methods_return_method_not_allowed(self):
+        payload = self._build_payload()
+        cases = [
+            ("GET", lambda: self.client.get(self.register_url)),
+            ("PUT", lambda: self.client.put(self.register_url, payload, format="json")),
+            (
+                "PATCH",
+                lambda: self.client.patch(self.register_url, payload, format="json"),
+            ),
+            ("DELETE", lambda: self.client.delete(self.register_url)),
+        ]
+
+        for method, request_fn in cases:
+            with self.subTest(method=method):
+                response = request_fn()
+                self.assertEqual(
+                    response.status_code, status.HTTP_405_METHOD_NOT_ALLOWED
+                )
 
 
 class LoginEndpointTests(APITestCase):

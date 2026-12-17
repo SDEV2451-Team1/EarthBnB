@@ -41,13 +41,21 @@ function Navbar() {
             </ul>
           </div>
         ) : (
-          <Link
-            to="/login"
-            state={{ from: location }}
-            className="btn btn-success btn-sm text-white"
-          >
-            Sign In
-          </Link>
+          <div className="flex gap-2">
+            <Link
+              to="/register"
+              className="btn btn-outline btn-success btn-sm"
+            >
+              Register
+            </Link>
+            <Link
+              to="/login"
+              state={{ from: location }}
+              className="btn btn-success btn-sm text-white"
+            >
+              Sign In
+            </Link>
+          </div>
         )}
       </div>
     </div>

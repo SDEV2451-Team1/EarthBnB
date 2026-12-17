@@ -220,6 +220,7 @@ Authorization: Bearer <access_token>
 
 | Method | Endpoint                      | Description                        | Auth Required |
 | ------ | ----------------------------- | ---------------------------------- | ------------- |
+| POST   | `/api/v1/auth/register/`      | Register a new guest or host       | No            |
 | POST   | `/api/v1/auth/login/`         | Obtain JWT access and refresh tokens | No          |
 | POST   | `/api/v1/auth/token/refresh/` | Refresh an expired access token    | No            |
 | GET    | `/api/v1/auth/me/`            | Return the authenticated user's profile | Yes      |
@@ -408,6 +409,40 @@ Both the property availability filter (`GET /api/v1/properties/?check_in=...&che
 - **Inclusive boundaries (no same-day turnover):** Because the comparison uses `<=` and `>=`, touching dates count as a conflict. For example, if a property is booked from `2027-07-10` to `2027-07-15`, a new request ending on `2027-07-10` or starting on `2027-07-15` is treated as overlapping and is not allowed. The next available check-in date is `2027-07-16`.
 - **Conflicting statuses:** Only `pending` and `confirmed` bookings count as conflicts.
 - **Non-conflicting statuses:** `cancelled` and `completed` bookings do not conflict and do not block availability or new bookings.
+
+## Registration Verification
+
+Start both the backend and frontend servers before testing.
+
+### Postman
+
+1. Send a POST request to `http://localhost:8000/api/v1/auth/register/` with the following request body:
+
+   ```json
+   {
+     "username": "new_guest",
+     "email": "new_guest@example.com",
+     "password": "StrongRegPass123!",
+     "role": "guest"
+   }
+   ```
+
+2. Verify that registration returns `201 Created` without the password in the response.
+3. Repeat with a unique username and email using the `host` role.
+4. Test duplicate usernames, duplicate emails, missing fields, invalid emails, weak passwords, and unsupported roles. Verify that they return `400 Bad Request`.
+5. Send a POST request to `/api/v1/auth/login/` using the registered username and password. Verify that access and refresh tokens are returned.
+
+### Browser
+
+1. Open `http://localhost:5173/` while signed out.
+2. Select Register from the navigation bar or login page.
+3. Enter valid registration details and select Guest.
+4. Submit the form and verify that it redirects to the login page.
+5. Sign in with the newly registered account.
+6. Sign out and repeat using the Host role with a unique username and email.
+7. Test duplicate or invalid registration details and verify that validation errors are displayed.
+
+See [booking_project_backend/README.md](booking_project_backend/README.md) for the registration request, response, and validation rules.
 
 ## Running the Test Suite
 
