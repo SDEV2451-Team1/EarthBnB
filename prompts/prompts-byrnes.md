@@ -170,3 +170,14 @@ Notes
     - Unused props/imports: `AddListingPage.jsx` passes `onSuccess`/`onError` that `AddListingForm` ignores, and `core/views.py` has an unused `AllowAny` import.
 - [Quoted: "Decouple Host Dashboard pagination & status from Home Page search filters..."] Don't do this part because someone else is working on it. Also, check that the frontend tests all make sense and work correctly first, and remake a plan including them and excluding the pagination.
 - Apparently, I need to create an issue for this.
+
+### Registration Endpoint Tests (Registration Issue #2)
+
+- I'm working on the issue for registration of add registration endpoint tests #2 the task test text is as follows:
+  - Cover successful registration for both guest and host roles.
+  - Verify the created password is hashed and is not included in the response.
+  - Cover missing/invalid fields, unsupported roles, and duplicate usernames/emails.
+  - Verify only the intended HTTP method is accepted if this is not already covered.
+  - Please build tests for both happy and unhappy paths.
+- Okay, how do I pull a fork main down?
+- Oh, I misunderstood. You can go ahead and import `allow any` in core views.py.
