@@ -25,3 +25,16 @@ Group your prompts by feature or functionality, and provide the specific prompts
   Expand on this test please.
 - yes that looks good
 
+### Host ViewSet Tests (Issue #33)
+
+- I'm working on issue number 33. Test host viewset. Test for host properties and host stats actions, authenticated host, non-host, and unauthenticated. Create a plan for happy and unhappy tests.
+- yes please go ahead
+- @[Quote] Can you summarize this into point form that I can put in a PR comment?
+
+### Authentication Endpoint Tests (Issue #32)
+
+- I'm working on issue number 32. The task is create backend tests for login, token refresh, and /me/ endpoints
+- yes go ahead
+- @[Quote] Summarize this for a PR review comment
+
+
