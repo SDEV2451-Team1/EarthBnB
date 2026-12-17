@@ -141,3 +141,19 @@ Notes
   - Help me update documentation with this.
 - This looks good. Just don't forget to add the short links like it says in point 2.
 
+### Public User Registration Endpoint (Registration Issue #1)
+
+- Im working on this issue, issue 1 of Earthbnb_registration. Add public user registration endpoint # 1
+  - Goal: Implement the public account-creation API required by the registration challenge.
+  - Work:
+    - Add `POST /api/v1/auth/register/` to the auth URL configuration.
+    - Validate required `username`, `email`, `password`, and `role` fields; allow only `guest` and `host` roles.
+    - Reject duplicate usernames and emails and return useful field-level errors for invalid input.
+    - Create users through Django's password-hashing flow; never return the password.
+    - Return a safe user profile on success (for example: `id`, `username`, `email`, and `role`) with `201 Created`.
+  - Acceptance criteria:
+    - A valid guest or host request creates a user with a hashed password.
+    - Missing/invalid fields and duplicate username/email requests return `400` validation responses.
+    - Public registration cannot create an admin account, and the response does not expose password data.
+- Don't do tests, as tests is a separate issue.
+
